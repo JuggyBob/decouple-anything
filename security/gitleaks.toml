@@ -21,4 +21,10 @@ paths = [
   '''SECURITY\.md$''',
   '''docs/contracts/security-policy\.md$''',
   '''reports/.*/redaction.*\.log$''',
+  # Vendored grammar manifest: 40-hex "rev" git pins, not credentials.
+  '''src/core/tree-sitter/sources/language_definitions\.json$''',
+  # Enumerated synthetic redaction fixtures only.
+  '''src/security/redaction\.rs$''',
+  '''tests/unit/security/redaction\.rs$''',
+  '''tests/unit/security/w3_api\.rs$''',
 ]
