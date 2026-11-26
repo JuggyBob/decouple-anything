@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://decouple.invalid/contracts/v1.0.0/perf-report.schema.json",
+  "title": "PerfReport",
+  "description": "Statistical equivalence report. Missing required evidence is INCONCLUSIVE, never a pass.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "contentId", "baselineContentId", "previousContentId", "layer", "verdict", "exitCode", "candidateFingerprint", "alpha", "holmAcrossWorkloads", "lowerEquivalenceBound", "upperEquivalenceBound", "hardUpperCiCap", "workloads", "reasonCodes", "honesty", "unverified"],
+  "properties": {
+    "contractVersion": {"const": "v1.0.0"},
+    "contentId": {"$ref": "#/$defs/contentId"},
+    "baselineContentId": {"$ref": "#/$defs/contentId"},
+    "previousContentId": {"$ref": "#/$defs/contentId"},
+    "layer": {"const": "perf"},
+    "verdict": {"enum": ["IMPROVED", "UNCHANGED", "REGRESSED", "INCONCLUSIVE"]},
+    "exitCode": {"enum": [0, 7, 8]},
+    "candidateFingerprint": {"$ref": "#/$defs/Fingerprint"},
+    "alpha": {"const": 0.05},
+    "holmAcrossWorkloads": {"const": true},
+    "lowerEquivalenceBound": {"type": "number", "maximum": 0},
+    "upperEquivalenceBound": {"type": "number", "minimum": 0},
+    "hardUpperCiCap": {"type": "number", "minimum": 0},
+    "workloads": {"type": "array", "items": {"$ref": "#/$defs/WorkloadReport"}, "minItems": 1, "x-ordering": "workloadId"},
+    "reasonCodes": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"}, "uniqueItems": true, "x-ordering": "lexicographic"},
+    "honesty": {"$ref": "#/$defs/Honesty"},
+    "unverified": {"type": "array", "items": {"$ref": "#/$defs/Unverified"}, "x-ordering": "workloadId,reason"}
+  },
+  "$defs": {
+    "contentId": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "Fingerprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["workload", "binary", "environment", "toolchain", "os", "cpu"],
+      "properties": {
+        "workload": {"$ref": "#/$defs/contentId"},
+        "binary": {"$ref": "#/$defs/contentId"},
+        "environment": {"$ref": "#/$defs/contentId"},
+        "toolchain": {"$ref": "#/$defs/contentId"},
+        "os": {"$ref": "#/$defs/contentId"},
+        "cpu": {"$ref": "#/$defs/contentId"}
+      }
+    },
+    "WorkloadReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["workloadId", "pairedLogRatios", "meanLogRatio", "differencePValue", "tostLowerPValue", "tostUpperPValue", "ci95Lower", "ci95Upper", "cv", "holmAdjustedAlpha", "bootstrapSeed", "method", "fingerprintDrift", "reasonCodes"],
+      "properties": {
+        "workloadId": {"type": "string", "minLength": 1, "maxLength": 128},
+        "pairedLogRatios": {"type": "array", "items": {"type": "number"}, "minItems": 10, "x-ordering": "ABBA block then pair"},
+        "meanLogRatio": {"type": "number"},
+        "differencePValue": {"type": "number", "minimum": 0, "maximum": 1},
+        "tostLowerPValue": {"type": "number", "minimum": 0, "maximum": 1},
+        "tostUpperPValue": {"type": "number", "minimum": 0, "maximum": 1},
+        "ci95Lower": {"type": "number"},
+        "ci95Upper": {"type": "number"},
+        "cv": {"type": "number", "minimum": 0},
+        "holmAdjustedAlpha": {"type": "number", "minimum": 0, "maximum": 1},
+        "bootstrapSeed": {"type": "integer", "minimum": 0},
+        "method": {"enum": ["paired-tost-block-bootstrap", "paired-wilcoxon-sensitivity"]},
+        "fingerprintDrift": {"type": "boolean"},
+        "reasonCodes": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"}, "uniqueItems": true, "x-ordering": "lexicographic"}
+      }
+    },
+    "Honesty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "recordedWorkloads"],
+      "properties": {
+        "scope": {"type": "string", "pattern": "^same on [1-9][0-9]* workloads on this machine, not globally$"},
+        "recordedWorkloads": {"type": "integer", "minimum": 1}
+      }
+    },
+    "Unverified": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["workloadId", "reason"],
+      "properties": {
+        "workloadId": {"type": "string", "minLength": 1, "maxLength": 128},
+        "reason": {"type": "string", "minLength": 1, "maxLength": 1024}
+      }
+    }
+  }
+}

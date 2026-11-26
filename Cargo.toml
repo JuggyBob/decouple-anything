@@ -1,0 +1,66 @@
+[package]
+name = "decouple-anything"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+exclude = [
+  "AGENTS.md",
+  "FINAL_BUILD_PROMPT.md",
+  "CONTRACTS.md",
+  "OWNERS.md",
+  "opencode.jsonc",
+  ".opencode/**",
+  "orchestration/**",
+  "requests/**",
+  "handoff/**",
+  "reports/**",
+  "docs/adr/**",
+  "docs/contracts/**",
+  "contracts/holdouts/**",
+  "contracts/receipts/**",
+  "contracts/golden-manifest.sha256",
+  "tests/_audit-report.md",
+  ".decouple/**",
+  ".env",
+  ".env.*",
+  "*.pem",
+  "*.key",
+  "*.p12",
+  "*.pfx",
+  "credentials*.json",
+]
+
+[dependencies]
+rmcp = { version = "=3.11.0", default-features = false, features = ["server", "macros", "schemars", "transport-io"] }
+clap = "=4.6.10"
+serde = "=1.0.229"
+schemars = "=1.2.3"
+serde_json = "=1.0.154"
+toml = "=1.2.3"
+petgraph = "=0.8.1"
+tokenizers = { version = "=0.23.2", default-features = false, features = ["fancy-regex"] }
+sha2 = "=0.11.2"
+hex = "=0.4.3"
+cap-std = "=4.0.3"
+cap-fs-ext = "=4.0.3"
+ignore = "=0.4.35"
+rayon = "=1.12.0"
+dirs = "=7.0.0"
+indexmap = "=2.14.2"
+anyhow = "=1.0.105"
+thiserror = "=2.0.21"
+tokio = "=1.54.1"
+tracing = "=0.1.44"
+tree-sitter = "=0.26.13"
+tree-sitter-language-pack = { version = "=1.14.3", default-features = false }
+
+[dev-dependencies]
+rmcp = { version = "=3.11.0", default-features = false, features = ["client", "transport-child-process"] }
+insta = { version = "=1.49.0", features = ["json", "yaml", "filters", "redactions"] }
+proptest = "=1.12.0"
+assert_cmd = "=2.2.2"
+tempfile = "=3.27.0"
+statrs = { version = "=0.18.0", default-features = false, features = [] }
+rand = "=0.10.4"
+criterion = "=0.8.2"

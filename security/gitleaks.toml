@@ -1,0 +1,24 @@
+title = "decouple-anything gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "decouple-assigned-secret"
+description = "Assigned secret-like value (redaction class cross-check)"
+regex = '''(?i)\b(api[_-]?key|secret|token|password|passwd|pwd)\b\s*[:=]\s*["']?[A-Za-z0-9_+\-/]{16,}'''
+tags = ["key", "secret"]
+
+[[rules]]
+id = "decouple-private-key"
+description = "Private key material"
+regex = '''-----BEGIN (RSA |EC |DSA |OPENSSH )?PRIVATE KEY-----'''
+tags = ["key"]
+
+[allowlist]
+description = "Frozen published policy and evidence fixtures contain only placeholders"
+paths = [
+  '''SECURITY\.md$''',
+  '''docs/contracts/security-policy\.md$''',
+  '''reports/.*/redaction.*\.log$''',
+]

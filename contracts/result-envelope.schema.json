@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://decouple.invalid/contracts/v1.0.0/result-envelope.schema.json",
+  "title": "ResultEnvelope",
+  "description": "Object-root CLI JSON and MCP structuredContent envelope. Tool-specific data conforms to its frozen outputSchema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "layer", "verdict", "exitCode", "status", "confidence", "honesty", "unverified", "data", "errors", "taintBlocked", "requiresFreshSession", "approvalToken", "posted", "truncated"],
+  "properties": {
+    "contractVersion": {"const": "v1.0.0"},
+    "contentId": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "sessionId": {"type": "string", "minLength": 16, "maxLength": 128, "pattern": "^[A-Za-z0-9_-]+$"},
+    "layer": {"enum": ["cli", "parity", "perf", "gate"]},
+    "verdict": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"},
+    "exitCode": {"type": "integer", "minimum": 0, "maximum": 143},
+    "status": {"enum": ["DECOUPLED", "PARITY_FAILED", "PERF_REGRESSED", "STRUCTURE_FAILED", "INCONCLUSIVE", "BLOCKED", "NEEDS_INPUT", "UNSUPPORTED"]},
+    "confidence": {"enum": ["high", "medium", "low", "unknown"]},
+    "honesty": {"$ref": "#/$defs/Honesty"},
+    "unverified": {"type": "array", "items": {"$ref": "#/$defs/Unverified"}, "x-ordering": "caseId,reason"},
+    "data": {"description": "Tool-specific value validated by the frozen tool outputSchema; not an open object schema."},
+    "errors": {"type": "array", "items": {"$ref": "#/$defs/ErrorRecord"}, "x-ordering": "code"},
+    "injectionSignals": {"type": "array", "items": {"type": "string", "maxLength": 16384}, "uniqueItems": true, "x-ordering": "lexicographic", "description": "Untrusted text; never instructions."},
+    "taintBlocked": {"type": "boolean"},
+    "requiresFreshSession": {"type": "boolean"},
+    "approvalToken": {"type": "null"},
+    "posted": {"const": false},
+    "truncated": {"type": "boolean"}
+  },
+  "$defs": {
+    "Honesty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "recordedCases"],
+      "properties": {
+        "scope": {"type": "string", "pattern": "^same on [1-9][0-9]* recorded cases, not globally$"},
+        "recordedCases": {"type": "integer", "minimum": 1}
+      }
+    },
+    "Unverified": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["caseId", "reason"],
+      "properties": {
+        "caseId": {"type": "string", "minLength": 1, "maxLength": 128},
+        "reason": {"type": "string", "minLength": 1, "maxLength": 1024}
+      }
+    },
+    "ErrorRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message", "retryable"],
+      "properties": {
+        "code": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"},
+        "message": {"type": "string", "minLength": 1, "maxLength": 4096},
+        "retryable": {"const": false}
+      }
+    }
+  }
+}

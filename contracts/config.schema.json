@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://decouple.invalid/contracts/v1.0.0/config.schema.json",
+  "title": "Config",
+  "description": "Frozen configuration. No executable, shell, URL, authentication, redaction relaxation or escaping path can be configured.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "project", "languages", "limits", "parity", "perf", "output"],
+  "properties": {
+    "contractVersion": {"const": "v1.0.0"},
+    "project": {"$ref": "#/$defs/Project"},
+    "languages": {"type": "array", "items": {"enum": ["typescript", "javascript", "python"]}, "minItems": 1, "uniqueItems": true, "x-ordering": "lexicographic"},
+    "limits": {"$ref": "#/$defs/Limits"},
+    "parity": {"$ref": "#/$defs/Parity"},
+    "perf": {"$ref": "#/$defs/Perf"},
+    "output": {"$ref": "#/$defs/Output"}
+  },
+  "$defs": {
+    "relativePath": {"type": "string", "minLength": 1, "maxLength": 4096, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*[\\\\:])(?!.*(?:^|/)(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\\.[^/]*)?$).+$"},
+    "Project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["root", "worktreeRelative", "stateRelative"],
+      "properties": {
+        "root": {"const": "."},
+        "worktreeRelative": {"$ref": "#/$defs/relativePath"},
+        "stateRelative": {"$ref": "#/$defs/relativePath"}
+      }
+    },
+    "Limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifactBytes", "decompressedBytes", "entryBytes", "entries", "lineBytes", "capturedBytes", "emittedBytes", "runnerSeconds", "hardSeconds", "maxSpawns", "mode"],
+      "properties": {
+        "artifactBytes": {"const": 26214400},
+        "decompressedBytes": {"const": 104857600},
+        "entryBytes": {"const": 8388608},
+        "entries": {"const": 500},
+        "lineBytes": {"const": 16384},
+        "capturedBytes": {"const": 1048576},
+        "emittedBytes": {"const": 8192},
+        "runnerSeconds": {"const": 120},
+        "hardSeconds": {"const": 600},
+        "maxSpawns": {"const": 20},
+        "mode": {"const": "0700"}
+      }
+    },
+    "Parity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stabilizationReplays", "adversarialCases", "minimumKillRate", "discloseMasks"],
+      "properties": {
+        "stabilizationReplays": {"const": 2},
+        "adversarialCases": {"const": 20},
+        "minimumKillRate": {"const": 0.9},
+        "discloseMasks": {"const": true}
+      }
+    },
+    "Perf": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["runs", "preferredRuns", "warmupCount", "blockPattern", "alpha", "lowerRatio", "upperRatio", "hardUpperCiRatio", "maxCv"],
+      "properties": {
+        "runs": {"type": "integer", "minimum": 10},
+        "preferredRuns": {"const": 20},
+        "warmupCount": {"const": 3},
+        "blockPattern": {"const": "ABBA"},
+        "alpha": {"const": 0.05},
+        "lowerRatio": {"const": 0.95},
+        "upperRatio": {"const": 1.05},
+        "hardUpperCiRatio": {"const": 1.1},
+        "maxCv": {"const": 0.1}
+      }
+    },
+    "Output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "redact", "posted"],
+      "properties": {
+        "format": {"enum": ["json", "text"]},
+        "redact": {"const": true},
+        "posted": {"const": false}
+      }
+    }
+  }
+}

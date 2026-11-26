@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://decouple.invalid/contracts/v1.0.0/coupling-graph.schema.json",
+  "title": "CouplingGraph",
+  "description": "Canonical graph stage. Maps use BTreeMap; every vector is sorted by its x-ordering key and contains no duplicates.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "contentId", "inputContentId", "previousContentId", "monolith", "nodes", "edges", "sccs", "metrics"],
+  "properties": {
+    "contractVersion": {"const": "v1.0.0"},
+    "contentId": {"$ref": "#/$defs/contentId"},
+    "inputContentId": {"$ref": "#/$defs/contentId"},
+    "previousContentId": {"type": "null"},
+    "monolith": {"$ref": "#/$defs/MonolithManifest"},
+    "nodes": {"type": "array", "items": {"$ref": "#/$defs/Node"}, "minItems": 1, "x-ordering": "id"},
+    "edges": {"type": "array", "items": {"$ref": "#/$defs/Edge"}, "x-ordering": "from,to,kind,evidenceId"},
+    "sccs": {"type": "array", "items": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "uniqueItems": true}, "x-ordering": "first member, then lexicographic members"},
+    "metrics": {"$ref": "#/$defs/Metrics"}
+  },
+  "$defs": {
+    "contentId": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "relativePath": {"type": "string", "minLength": 1, "maxLength": 4096, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*[\\\\:])(?!.*(?:^|/)(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\\.[^/]*)?$).+$"},
+    "MonolithManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["files", "languages"],
+      "properties": {
+        "files": {"type": "array", "items": {"$ref": "#/$defs/FileEntry"}, "minItems": 1, "x-ordering": "path"},
+        "languages": {"type": "array", "items": {"enum": ["typescript", "javascript", "python"]}, "minItems": 1, "uniqueItems": true, "x-ordering": "lexicographic"}
+      }
+    },
+    "FileEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "contentId", "language"],
+      "properties": {
+        "path": {"$ref": "#/$defs/relativePath"},
+        "contentId": {"$ref": "#/$defs/contentId"},
+        "language": {"enum": ["typescript", "javascript", "python"]}
+      }
+    },
+    "Span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["startLine", "startColumn", "endLine", "endColumn", "startByte", "endByte"],
+      "properties": {
+        "startLine": {"type": "integer", "minimum": 1},
+        "startColumn": {"type": "integer", "minimum": 1},
+        "endLine": {"type": "integer", "minimum": 1},
+        "endColumn": {"type": "integer", "minimum": 1},
+        "startByte": {"type": "integer", "minimum": 0},
+        "endByte": {"type": "integer", "minimum": 0}
+      }
+    },
+    "Node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "path", "symbol", "kind", "span", "exports"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[A-Za-z0-9_.:@/-]+$"},
+        "path": {"$ref": "#/$defs/relativePath"},
+        "symbol": {"type": "string", "minLength": 1, "maxLength": 512},
+        "kind": {"enum": ["module", "function", "class", "variable", "type", "unknown"]},
+        "span": {"$ref": "#/$defs/Span"},
+        "exports": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true, "x-ordering": "lexicographic"}
+      }
+    },
+    "Edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to", "kind", "runtime", "evidenceId", "confidence"],
+      "properties": {
+        "from": {"type": "string", "minLength": 1},
+        "to": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["import", "call", "shared-state", "type-only", "reexport", "unknown"]},
+        "runtime": {"type": "boolean"},
+        "evidenceId": {"type": "string", "minLength": 1, "maxLength": 256},
+        "confidence": {"enum": ["high", "medium", "low", "unknown"]}
+      }
+    },
+    "Metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nodeCount", "edgeCount", "runtimeEdgeCount", "typeOnlyEdgeCount", "sccCount", "cycleEdgeCount"],
+      "properties": {
+        "nodeCount": {"type": "integer", "minimum": 0},
+        "edgeCount": {"type": "integer", "minimum": 0},
+        "runtimeEdgeCount": {"type": "integer", "minimum": 0},
+        "typeOnlyEdgeCount": {"type": "integer", "minimum": 0},
+        "sccCount": {"type": "integer", "minimum": 0},
+        "cycleEdgeCount": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

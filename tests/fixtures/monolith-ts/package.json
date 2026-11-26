@@ -1,0 +1,7 @@
+{
+  "name": "decouple-w1a-monolith-ts-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Deterministic W1a TS/JS fixture; data only, never installed or executed by the product.",
+  "license": "MIT"
+}

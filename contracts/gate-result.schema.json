@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://decouple.invalid/contracts/v1.0.0/gate-result.schema.json",
+  "title": "GateResult",
+  "description": "Total fail-closed gate result over the canonical graph-plan-lock-baseline-proof chain.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "contentId", "layer", "verdict", "exitCode", "status", "confidence", "couplingAccepted", "parityVerdict", "perfVerdict", "hashChain", "reasonCodes", "honesty", "unverified"],
+  "properties": {
+    "contractVersion": {"const": "v1.0.0"},
+    "contentId": {"$ref": "#/$defs/contentId"},
+    "layer": {"const": "gate"},
+    "verdict": {"enum": ["PASS", "FAIL_PARITY", "FAIL_PERF", "FAIL_COUPLING", "INCONCLUSIVE"]},
+    "exitCode": {"enum": [0, 4, 7, 8, 9]},
+    "status": {"enum": ["DECOUPLED", "PARITY_FAILED", "PERF_REGRESSED", "STRUCTURE_FAILED", "INCONCLUSIVE", "BLOCKED", "NEEDS_INPUT", "UNSUPPORTED"]},
+    "confidence": {"enum": ["high", "medium", "low", "unknown"]},
+    "couplingAccepted": {"type": "boolean"},
+    "parityVerdict": {"enum": ["PARITY", "DIFF", "INCONCLUSIVE", "STALE", "TAMPERED", "WEAK_LOCK", "BLOCKED"]},
+    "perfVerdict": {"enum": ["IMPROVED", "UNCHANGED", "REGRESSED", "INCONCLUSIVE"]},
+    "hashChain": {"$ref": "#/$defs/HashChain"},
+    "reasonCodes": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"}, "uniqueItems": true, "x-ordering": "lexicographic"},
+    "honesty": {"$ref": "#/$defs/Honesty"},
+    "unverified": {"type": "array", "items": {"$ref": "#/$defs/Unverified"}, "x-ordering": "caseId,reason"}
+  },
+  "$defs": {
+    "contentId": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "HashChain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["graph", "plan", "lock", "baseline", "proof"],
+      "properties": {
+        "graph": {"$ref": "#/$defs/contentId"},
+        "plan": {"$ref": "#/$defs/contentId"},
+        "lock": {"$ref": "#/$defs/contentId"},
+        "baseline": {"$ref": "#/$defs/contentId"},
+        "proof": {"$ref": "#/$defs/contentId"}
+      }
+    },
+    "Honesty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "recordedCases", "recordedWorkloads"],
+      "properties": {
+        "scope": {"type": "string", "pattern": "^same on [1-9][0-9]* recorded cases, not globally$"},
+        "recordedCases": {"type": "integer", "minimum": 1},
+        "recordedWorkloads": {"type": "integer", "minimum": 1}
+      }
+    },
+    "Unverified": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["caseId", "reason"],
+      "properties": {
+        "caseId": {"type": "string", "minLength": 1, "maxLength": 128},
+        "reason": {"type": "string", "minLength": 1, "maxLength": 1024}
+      }
+    }
+  }
+}

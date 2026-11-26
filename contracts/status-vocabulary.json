@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://decouple.invalid/contracts/v1.0.0/status-vocabulary.json",
+  "contractVersion": "v1.0.0",
+  "topLevel": [
+    "DECOUPLED",
+    "PARITY_FAILED",
+    "PERF_REGRESSED",
+    "STRUCTURE_FAILED",
+    "INCONCLUSIVE",
+    "BLOCKED",
+    "NEEDS_INPUT",
+    "UNSUPPORTED"
+  ],
+  "parity": [
+    "PARITY",
+    "DIFF",
+    "INCONCLUSIVE",
+    "STALE",
+    "TAMPERED",
+    "WEAK_LOCK",
+    "BLOCKED"
+  ],
+  "perf": [
+    "IMPROVED",
+    "UNCHANGED",
+    "REGRESSED",
+    "INCONCLUSIVE"
+  ],
+  "gate": [
+    "PASS",
+    "FAIL_PARITY",
+    "FAIL_PERF",
+    "FAIL_COUPLING",
+    "INCONCLUSIVE"
+  ],
+  "confidence": [
+    "high",
+    "medium",
+    "low",
+    "unknown"
+  ],
+  "exitCodes": {
+    "parity": {
+      "PARITY": 0,
+      "DIFF": 1,
+      "INCONCLUSIVE": 2,
+      "STALE": 3,
+      "TAMPERED": 4,
+      "WEAK_LOCK": 5,
+      "BLOCKED": 6
+    },
+    "perf": {
+      "IMPROVED": 0,
+      "UNCHANGED": 0,
+      "REGRESSED": 7,
+      "INCONCLUSIVE": 8
+    },
+    "gate": {
+      "PASS": 0,
+      "FAIL_PARITY": 4,
+      "FAIL_PERF": 7,
+      "FAIL_COUPLING": 9,
+      "INCONCLUSIVE": 8
+    },
+    "cli": {
+      "DECOUPLED": 0,
+      "PARITY_FAILED": 4,
+      "PERF_REGRESSED": 7,
+      "STRUCTURE_FAILED": 9,
+      "INCONCLUSIVE": 8,
+      "BLOCKED": 6,
+      "NEEDS_INPUT": 2,
+      "UNSUPPORTED": 3
+    },
+    "reserved": {
+      "internal": 1,
+      "usageOrConfig": 2,
+      "unsupportedOrParse": 3,
+      "stateConflictOrPartialApply": 6,
+      "sigint": 130,
+      "sigterm": 143
+    }
+  },
+  "gateMapping": {
+    "total": true,
+    "failClosed": true,
+    "orderedRules": [
+      {
+        "when": {
+          "couplingAccepted": false
+        },
+        "verdict": "FAIL_COUPLING",
+        "topLevelStatus": "STRUCTURE_FAILED"
+      },
+      {
+        "when": {
+          "parityVerdict": [
+            "DIFF",
+            "INCONCLUSIVE",
+            "STALE",
+            "TAMPERED",
+            "WEAK_LOCK",
+            "BLOCKED"
+          ]
+        },
+        "verdict": "FAIL_PARITY",
+        "topLevelStatus": "PARITY_FAILED"
+      },
+      {
+        "when": {
+          "parityVerdict": "PARITY",
+          "perfVerdict": "REGRESSED"
+        },
+        "verdict": "FAIL_PERF",
+        "topLevelStatus": "PERF_REGRESSED"
+      },
+      {
+        "when": {
+          "parityVerdict": "PARITY",
+          "perfVerdict": "INCONCLUSIVE"
+        },
+        "verdict": "INCONCLUSIVE",
+        "topLevelStatus": "INCONCLUSIVE"
+      },
+      {
+        "when": {
+          "parityVerdict": "PARITY",
+          "perfVerdict": [
+            "UNCHANGED",
+            "IMPROVED"
+          ]
+        },
+        "verdict": "PASS",
+        "topLevelStatus": "DECOUPLED"
+      }
+    ],
+    "nonOverridableParityVerdicts": [
+      "TAMPERED",
+      "WEAK_LOCK"
+    ]
+  },
+  "honesty": {
+    "parityScopeTemplate": "same on {N} recorded cases, not globally",
+    "perfScopeTemplate": "same on {N} workloads on this machine, not globally",
+    "minimumRecordedCount": 1,
+    "countIsDecimalWithoutLeadingZero": true,
+    "missingOrMismatchedScopeVerdict": "TAMPERED",
+    "excludedCasesField": "unverified"
+  },
+  "forbiddenUserFacingStandaloneClaims": [
+    "success",
+    "pass",
+    "ok",
+    "green",
+    "verified",
+    "likely"
+  ],
+  "internalMachineTokens": [
+    "PASS",
+    "FAIL_*",
+    "DONE",
+    "SELF_REPORT"
+  ],
+  "inspectorProcessExitCodesAreNotJsonRpcErrorCodes": [
+    4,
+    5,
+    6,
+    10
+  ]
+}

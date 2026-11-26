@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://decouple.invalid/contracts/v1.0.0/perf-baseline.schema.json",
+  "title": "PerfBaseline",
+  "description": "Canonical baseline stage. Raw samples are retained; p95 uses nearest rank; warmup samples are excluded.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "contentId", "previousContentId", "workloads", "defaultWarmupCount", "percentileEstimator"],
+  "properties": {
+    "contractVersion": {"const": "v1.0.0"},
+    "contentId": {"$ref": "#/$defs/contentId"},
+    "previousContentId": {"type": "null"},
+    "workloads": {"type": "array", "items": {"$ref": "#/$defs/WorkloadBaseline"}, "minItems": 1, "x-ordering": "workloadId"},
+    "defaultWarmupCount": {"const": 3},
+    "percentileEstimator": {"const": "nearest-rank"}
+  },
+  "$defs": {
+    "contentId": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "Fingerprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["workload", "binary", "environment", "toolchain", "os", "cpu"],
+      "properties": {
+        "workload": {"$ref": "#/$defs/contentId"},
+        "binary": {"$ref": "#/$defs/contentId"},
+        "environment": {"$ref": "#/$defs/contentId"},
+        "toolchain": {"$ref": "#/$defs/contentId"},
+        "os": {"$ref": "#/$defs/contentId"},
+        "cpu": {"$ref": "#/$defs/contentId"}
+      }
+    },
+    "Sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sampleId", "blockIndex", "position", "nanoseconds"],
+      "properties": {
+        "sampleId": {"type": "string", "pattern": "^[A-Za-z0-9_.:-]+$"},
+        "blockIndex": {"type": "integer", "minimum": 0},
+        "position": {"type": "integer", "enum": [0, 1, 2, 3]},
+        "nanoseconds": {"type": "integer", "minimum": 1}
+      }
+    },
+    "Stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["p50", "p95", "p99"],
+      "properties": {
+        "p50": {"type": "integer", "minimum": 1},
+        "p95": {"type": "integer", "minimum": 1},
+        "p99": {"type": "integer", "minimum": 1}
+      }
+    },
+    "WorkloadBaseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["workloadId", "fingerprint", "seed", "bootstrapSeed", "runCount", "warmupCount", "abbaBlocks", "delayMilliseconds", "samples", "stats"],
+      "properties": {
+        "workloadId": {"type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-z][a-z0-9-]*$"},
+        "fingerprint": {"$ref": "#/$defs/Fingerprint"},
+        "seed": {"type": "integer", "minimum": 0},
+        "bootstrapSeed": {"type": "integer", "minimum": 0},
+        "runCount": {"type": "integer", "minimum": 10},
+        "warmupCount": {"type": "integer", "minimum": 0},
+        "abbaBlocks": {"type": "integer", "minimum": 3},
+        "delayMilliseconds": {"type": "integer", "minimum": 0},
+        "samples": {"type": "array", "items": {"$ref": "#/$defs/Sample"}, "minItems": 10, "x-ordering": "blockIndex,position"},
+        "stats": {"$ref": "#/$defs/Stats"}
+      }
+    }
+  }
+}

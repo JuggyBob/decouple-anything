@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://decouple.invalid/contracts/v1.0.0/seam-plan.schema.json",
+  "title": "SeamPlan",
+  "description": "Canonical plan stage with StepContract and ChangeSet. Maps use BTreeMap; vectors are sorted by their x-ordering keys.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "contentId", "graphContentId", "previousContentId", "steps"],
+  "properties": {
+    "contractVersion": {"const": "v1.0.0"},
+    "contentId": {"$ref": "#/$defs/contentId"},
+    "graphContentId": {"$ref": "#/$defs/contentId"},
+    "previousContentId": {"type": "null"},
+    "steps": {"type": "array", "items": {"$ref": "#/$defs/StepContract"}, "minItems": 1, "x-ordering": "index"}
+  },
+  "$defs": {
+    "contentId": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "relativePath": {"type": "string", "minLength": 1, "maxLength": 4096, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*[\\\\:])(?!.*(?:^|/)(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\\.[^/]*)?$).+$"},
+    "StepContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stepId", "index", "title", "rationale", "seamScore", "frozenApi", "inputNodeIds", "changeSet", "verification", "rollback"],
+      "properties": {
+        "stepId": {"type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-z][a-z0-9-]*$"},
+        "index": {"type": "integer", "minimum": 0},
+        "title": {"type": "string", "minLength": 1, "maxLength": 256},
+        "rationale": {"type": "string", "minLength": 1, "maxLength": 4096},
+        "seamScore": {"type": "number", "minimum": 0, "maximum": 1},
+        "frozenApi": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true, "x-ordering": "lexicographic"},
+        "inputNodeIds": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true, "x-ordering": "lexicographic"},
+        "changeSet": {"$ref": "#/$defs/ChangeSet"},
+        "verification": {"$ref": "#/$defs/Verification"},
+        "rollback": {"$ref": "#/$defs/Rollback"}
+      }
+    },
+    "ChangeSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contentId", "writes", "deletes", "symlinks", "bridges"],
+      "properties": {
+        "contentId": {"$ref": "#/$defs/contentId"},
+        "writes": {"type": "array", "items": {"$ref": "#/$defs/FileWrite"}, "x-ordering": "path"},
+        "deletes": {"type": "array", "items": {"$ref": "#/$defs/relativePath"}, "uniqueItems": true, "x-ordering": "lexicographic"},
+        "symlinks": {"type": "array", "items": {"$ref": "#/$defs/SymlinkWrite"}, "x-ordering": "path"},
+        "bridges": {"type": "array", "items": {"$ref": "#/$defs/Bridge"}, "x-ordering": "path"}
+      }
+    },
+    "FileWrite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "contentId", "mode"],
+      "properties": {
+        "path": {"$ref": "#/$defs/relativePath"},
+        "contentId": {"$ref": "#/$defs/contentId"},
+        "mode": {"type": "string", "pattern": "^[0-7]{3,4}$"}
+      }
+    },
+    "SymlinkWrite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "target"],
+      "properties": {
+        "path": {"$ref": "#/$defs/relativePath"},
+        "target": {"$ref": "#/$defs/relativePath"}
+      }
+    },
+    "Bridge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "target", "contentId", "expiresAtStep"],
+      "properties": {
+        "path": {"$ref": "#/$defs/relativePath"},
+        "target": {"$ref": "#/$defs/relativePath"},
+        "contentId": {"$ref": "#/$defs/contentId"},
+        "expiresAtStep": {"type": "integer", "minimum": 0}
+      }
+    },
+    "Verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["parityPrecheck", "parityPostcheck", "perfCompare", "commands"],
+      "properties": {
+        "parityPrecheck": {"type": "boolean"},
+        "parityPostcheck": {"type": "boolean"},
+        "perfCompare": {"type": "boolean"},
+        "commands": {"type": "array", "items": {"$ref": "#/$defs/CommandSpec"}, "x-ordering": "program,args"}
+      }
+    },
+    "CommandSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["program", "args"],
+      "properties": {
+        "program": {"type": "string", "minLength": 1, "maxLength": 1024, "description": "Absolute allowlisted executable path; never a shell."},
+        "args": {"type": "array", "items": {"type": "string", "maxLength": 16384}, "x-ordering": "argv order"}
+      }
+    },
+    "Rollback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preStateManifestContentId", "byteExact", "globalPromotionLock"],
+      "properties": {
+        "preStateManifestContentId": {"$ref": "#/$defs/contentId"},
+        "byteExact": {"const": true},
+        "globalPromotionLock": {"const": true}
+      }
+    }
+  }
+}

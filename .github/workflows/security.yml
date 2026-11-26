@@ -1,0 +1,33 @@
+name: security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.88.0
+      - name: Locked offline verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo fetch --locked
+          export CARGO_NET_OFFLINE=true
+          cargo build --locked
+          cargo deny check
+          cargo audit
+      - name: Secret scan
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm -v "$PWD:/repo" -w /repo zricethezav/gitleaks:latest detect --no-git --source . --config security/gitleaks.toml
+      - name: SBOM
+        shell: bash
+        run: bash scripts/sbom.sh

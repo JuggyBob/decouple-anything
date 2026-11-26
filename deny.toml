@@ -1,0 +1,530 @@
+[licenses]
+allow = [
+  "Apache-2.0 WITH LLVM-exception",
+  "Apache-2.0",
+  "MIT",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Zlib",
+  "Unicode-3.0",
+  "CC0-1.0",
+  "CDLA-Permissive-2.0",
+  "MPL-2.0",
+]
+confidence-threshold = 0.95
+include-dev = true
+include-build = true
+
+[bans]
+wildcards = "deny"
+multiple-versions = "warn"
+external-default-features = "warn"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+
+[advisories]
+unmaintained = "workspace"
+yanked = "deny"
+
+[bans.build]
+allow-build-scripts = [
+  { name = "ahash", version = "=0.8.14" },
+  { name = "alloca", version = "=0.4.0" },
+  { name = "anyhow", version = "=1.0.105" },
+  { name = "assert_cmd", version = "=2.2.2" },
+  { name = "borsh", version = "=1.8.1" },
+  { name = "cap-fs-ext", version = "=4.0.3" },
+  { name = "cap-primitives", version = "=4.0.3" },
+  { name = "cap-std", version = "=4.0.3" },
+  { name = "crc32fast", version = "=1.5.6" },
+  { name = "crossbeam-deque", version = "=0.8.8" },
+  { name = "crossbeam-epoch", version = "=0.9.21" },
+  { name = "crossbeam-utils", version = "=0.8.23" },
+  { name = "crunchy", version = "=0.2.4" },
+  { name = "esaxx-rs", version = "=0.1.10" },
+  { name = "filetime", version = "=0.2.30" },
+  { name = "getrandom", version = "=0.3.4" },
+  { name = "getrandom", version = "=0.4.3" },
+  { name = "httparse", version = "=1.10.1" },
+  { name = "iana-time-zone-haiku", version = "=0.1.2" },
+  { name = "io-extras", version = "=0.19.0" },
+  { name = "io-lifetimes", version = "=2.0.4" },
+  { name = "io-lifetimes", version = "=3.0.1" },
+  { name = "jni", version = "=0.22.4" },
+  { name = "jni-macros", version = "=0.22.4" },
+  { name = "libc", version = "=0.2.191" },
+  { name = "nix", version = "=0.31.4" },
+  { name = "num-traits", version = "=0.2.19" },
+  { name = "object", version = "=0.39.1" },
+  { name = "paste", version = "=1.0.15" },
+  { name = "pest_stack_guard", version = "=1.0.1" },
+  { name = "proc-macro2", version = "=1.0.107" },
+  { name = "psm", version = "=0.1.32" },
+  { name = "quote", version = "=1.0.47" },
+  { name = "rayon-core", version = "=1.13.0" },
+  { name = "ref-cast", version = "=1.0.27" },
+  { name = "ring", version = "=0.17.14" },
+  { name = "rmcp", version = "=3.11.0" },
+  { name = "rustix", version = "=1.1.6" },
+  { name = "rustls", version = "=0.23.46" },
+  { name = "rustversion", version = "=1.0.23" },
+  { name = "serde", version = "=1.0.229" },
+  { name = "serde_core", version = "=1.0.229" },
+  { name = "serde_json", version = "=1.0.154" },
+  { name = "stacker", version = "=0.1.25" },
+  { name = "thiserror", version = "=2.0.21" },
+  { name = "tiny-keccak", version = "=2.0.2" },
+  { name = "tree-sitter", version = "=0.26.13" },
+  { name = "tree-sitter-language", version = "=0.1.7" },
+  { name = "tree-sitter-language-pack", version = "=1.14.3" },
+  { name = "unicode-general-category", version = "=1.1.0" },
+  { name = "wasm-bindgen", version = "=0.2.130" },
+  { name = "wasm-bindgen-shared", version = "=0.2.130" },
+  { name = "winapi", version = "=0.3.9" },
+  { name = "winapi-i686-pc-windows-gnu", version = "=0.4.0" },
+  { name = "winapi-x86_64-pc-windows-gnu", version = "=0.4.0" },
+  { name = "windows_aarch64_gnullvm", version = "=0.52.6" },
+  { name = "windows_aarch64_gnullvm", version = "=0.53.1" },
+  { name = "windows_aarch64_msvc", version = "=0.52.6" },
+  { name = "windows_aarch64_msvc", version = "=0.53.1" },
+  { name = "windows_i686_gnu", version = "=0.52.6" },
+  { name = "windows_i686_gnu", version = "=0.53.1" },
+  { name = "windows_i686_gnullvm", version = "=0.52.6" },
+  { name = "windows_i686_gnullvm", version = "=0.53.1" },
+  { name = "windows_i686_msvc", version = "=0.52.6" },
+  { name = "windows_i686_msvc", version = "=0.53.1" },
+  { name = "windows_x86_64_gnu", version = "=0.52.6" },
+  { name = "windows_x86_64_gnu", version = "=0.53.1" },
+  { name = "windows_x86_64_gnullvm", version = "=0.52.6" },
+  { name = "windows_x86_64_gnullvm", version = "=0.53.1" },
+  { name = "windows_x86_64_msvc", version = "=0.52.6" },
+  { name = "windows_x86_64_msvc", version = "=0.53.1" },
+  { name = "wit-bindgen", version = "=0.57.1" },
+  { name = "zerocopy", version = "=0.8.65" },
+  { name = "zmij", version = "=1.0.23" },
+  { name = "zstd-safe", version = "=7.4.2" },
+  { name = "zstd-sys", version = "=2.2.0+zstd.1.6.0" },
+]
+executables = "deny"
+interpreted = "deny"
+enable-builtin-globs = true
+include-dependencies = false
+include-workspace = true
+
+[[bans.build.bypass]]
+name = "ahash"
+version = "=0.8.14"
+build-script = "87da58f1dd52cb2e5673fe3d9de52eae4554edd94bac6f743802a932d042c8dc"
+
+[[bans.build.bypass]]
+name = "alloca"
+version = "=0.4.0"
+build-script = "6a2de22ffae12c820353fe06fe02e7f8942aae9a53cd2356df0c2caabd63a7fd"
+
+[[bans.build.bypass]]
+name = "anyhow"
+version = "=1.0.105"
+build-script = "89d1baedcff59822ed692d3a33f131c211a213bdec33c83f68b54110d9c64223"
+
+[[bans.build.bypass]]
+name = "assert_cmd"
+version = "=2.2.2"
+build-script = "be712cec2877871db11ef2691fa425b9fd95a70f860831cf33e77092c97d2ab8"
+
+[[bans.build.bypass]]
+name = "borsh"
+version = "=1.8.1"
+build-script = "82fe063f8195129b109c988c0d33165a472d579b53dfe3342d7d78c71579b361"
+
+[[bans.build.bypass]]
+name = "cap-fs-ext"
+version = "=4.0.3"
+build-script = "834c55ea7545af06ad1c4952a894e69a8302dc6ca118bace2ce1ddc30be0fb89"
+
+[[bans.build.bypass]]
+name = "cap-primitives"
+version = "=4.0.3"
+build-script = "365ae39a954e11990678471bb55b08df48651ba1ff46cc85bc6ea7411824fab9"
+
+[[bans.build.bypass]]
+name = "cap-std"
+version = "=4.0.3"
+build-script = "52095c9665cb3fa8b875401d163d635b2ae92ebdea5145716f328ae26d93d27f"
+
+[[bans.build.bypass]]
+name = "crc32fast"
+version = "=1.5.6"
+build-script = "deb6052c4a586e8875ef677fe2d9e9dcfafebfa949803455ea8eff6e7dbde436"
+
+[[bans.build.bypass]]
+name = "crossbeam-deque"
+version = "=0.8.8"
+build-script = "c8c35fc536a2e6481549bc13979293cb51244cd9c72d4ed9e35c22a1d70fa9ae"
+
+[[bans.build.bypass]]
+name = "crossbeam-epoch"
+version = "=0.9.21"
+build-script = "c8c35fc536a2e6481549bc13979293cb51244cd9c72d4ed9e35c22a1d70fa9ae"
+
+[[bans.build.bypass]]
+name = "crossbeam-utils"
+version = "=0.8.23"
+build-script = "79cc5363313f77ab76e2de4779e384c672a747fbcd4b96647a79286568714807"
+
+[[bans.build.bypass]]
+name = "crunchy"
+version = "=0.2.4"
+build-script = "08bfcfa380ded6870ed262baa4b6e87ec54482306aebffabefbd19c83ad4b6ba"
+
+[[bans.build.bypass]]
+name = "esaxx-rs"
+version = "=0.1.10"
+build-script = "c83421c6d1a109c3cd12042bb3f9af238e57b7b0711d5899424dd81b57d33ff2"
+
+[[bans.build.bypass]]
+name = "filetime"
+version = "=0.2.30"
+build-script = "05d8ed648915ea7705859e95bd692d0083b80163e3c89cd24e5f69b1a30955ff"
+
+[[bans.build.bypass]]
+name = "getrandom"
+version = "=0.3.4"
+build-script = "d542c9c3bbc2f64a26c758eac8af16178aab52464bdd8bf0b9a767ba87665021"
+
+[[bans.build.bypass]]
+name = "getrandom"
+version = "=0.4.3"
+build-script = "662faa06d7b2a9c5bea2c17a127a90e00b9f9b31105b0360da516e47cf816e95"
+
+[[bans.build.bypass]]
+name = "httparse"
+version = "=1.10.1"
+build-script = "eba8e341d746a6cf54249c62afe9eb237e7c21fcf9937223e894549e3a34d489"
+
+[[bans.build.bypass]]
+name = "iana-time-zone-haiku"
+version = "=0.1.2"
+build-script = "10304831100a60c1c2b990762dcfeb47dae8342cf9b54595bec94884e7de5784"
+
+[[bans.build.bypass]]
+name = "io-extras"
+version = "=0.19.0"
+build-script = "185a0dbbf01b5bf2cac92f3f6895dea70f634e3a823b0ccf23e680ddcfe06177"
+
+[[bans.build.bypass]]
+name = "io-lifetimes"
+version = "=2.0.4"
+build-script = "1f8a3584137fdc7c526f921ee739e39d250502c9c05b7f462c6d89e1b48971da"
+
+[[bans.build.bypass]]
+name = "io-lifetimes"
+version = "=3.0.1"
+build-script = "1f8a3584137fdc7c526f921ee739e39d250502c9c05b7f462c6d89e1b48971da"
+
+[[bans.build.bypass]]
+name = "jni"
+version = "=0.22.4"
+build-script = "3eb6b10b06dedd9791dc7daddfb577086e59c2177c7dd91250df8c6eb3c51973"
+
+[[bans.build.bypass]]
+name = "jni-macros"
+version = "=0.22.4"
+build-script = "1efa966c0bf5a3887d88d9fad2e11a905e3927055e4981c2ee7e873ea6f1e80b"
+
+[[bans.build.bypass]]
+name = "libc"
+version = "=0.2.191"
+build-script = "e70593206df4d2a3138eab463567e0ae8f91c1bea565da4ab5370ea8986840ac"
+
+[[bans.build.bypass]]
+name = "nix"
+version = "=0.31.4"
+build-script = "b41a7d4331f46c610c5f2bcb151894b5cf49527677d39174223c634c0d7162ed"
+
+[[bans.build.bypass]]
+name = "num-traits"
+version = "=0.2.19"
+build-script = "d3969209fc1c9d201c66ed11820d0b328600d75b3971f8ceebeab04900bc0587"
+
+[[bans.build.bypass]]
+name = "object"
+version = "=0.39.1"
+build-script = "ba7ab1735d3642c53562d1223a6eb54c2392e619ade3005e0deee3fc4229feea"
+
+[[bans.build.bypass]]
+name = "paste"
+version = "=1.0.15"
+build-script = "dba46ae4291317fb644ba2143f44eaf54a8ab946ba1367a33d055d694715f68a"
+
+[[bans.build.bypass]]
+name = "pest_stack_guard"
+version = "=1.0.1"
+build-script = "33edf889602a255da9295da83c8c73010993ed939fa3925b4c10cd4c8455e94c"
+
+[[bans.build.bypass]]
+name = "proc-macro2"
+version = "=1.0.107"
+build-script = "baeb20b52f6b536be8657a566591a507bb2e34a45cf8baa42b135510a0c3c729"
+
+[[bans.build.bypass]]
+name = "psm"
+version = "=0.1.32"
+build-script = "c9bae07a7bf7a1760798fc4307accd306fcce93a766f399d99978b6a022341d6"
+
+[[bans.build.bypass]]
+name = "quote"
+version = "=1.0.47"
+build-script = "cd6808c02e476b09a520105e2c6f6d325cccb1ecd542cbbcc836a0ae6f6fb0f1"
+
+[[bans.build.bypass]]
+name = "rayon-core"
+version = "=1.13.0"
+build-script = "fa31cb198b772600d100a7c403ddedccef637d2e6b2da431fa7f02ca41307fc6"
+
+[[bans.build.bypass]]
+name = "ref-cast"
+version = "=1.0.27"
+build-script = "095bc1870b75dd5c80a68bddaae03d2de9f817e134b026ebf3f63e0ff81cf5ca"
+
+[[bans.build.bypass]]
+name = "ring"
+version = "=0.17.14"
+build-script = "9d1928ffb1d8e15766c1c1b9ead73e4b81a21703dd25f7c27b87842a2e6e9cee"
+
+[[bans.build.bypass]]
+name = "rmcp"
+version = "=3.11.0"
+build-script = "31b905abf91292bab290271e993e347e06a1944e6305f742f69dbd01e6b89349"
+
+[[bans.build.bypass]]
+name = "rustix"
+version = "=1.1.6"
+build-script = "f7609b919173e7121493266d0f89db724a1e47bb105ebd05397f869639603eec"
+
+[[bans.build.bypass]]
+name = "rustls"
+version = "=0.23.46"
+build-script = "380b9a051325baa7d4957bd9a4f1a637c27a663610b1b502f9524530f6995f4d"
+
+[[bans.build.bypass]]
+name = "rustversion"
+version = "=1.0.23"
+build-script = "4438b108d5b198ca43ef0a78509da89861020674abd05166addd1c3058afbfa6"
+
+[[bans.build.bypass]]
+name = "serde"
+version = "=1.0.229"
+build-script = "e2ea6a7a82f5404c3e28cb055883c737ee7903367a10206fbb47b75c009f0eb3"
+
+[[bans.build.bypass]]
+name = "serde_core"
+version = "=1.0.229"
+build-script = "7bc6b1eec8913ff4cd8e4b9b92cd04a82a4f38beb30a0b73a64c1e6e49f07b5f"
+
+[[bans.build.bypass]]
+name = "serde_json"
+version = "=1.0.154"
+build-script = "a681e754be844c7dbef957f5d2d00b01f37c5dca160ef1055a8d8f975697a881"
+
+[[bans.build.bypass]]
+name = "stacker"
+version = "=0.1.25"
+build-script = "59c0421d7ddee3b574397ebea45d17b2d850539183705e45ea6c816d1d7d698e"
+
+[[bans.build.bypass]]
+name = "thiserror"
+version = "=2.0.21"
+build-script = "ccc38283604f99237ad2333bbe395259e29fdf2ff4e04a60a95de9e4499c09a3"
+
+[[bans.build.bypass]]
+name = "tiny-keccak"
+version = "=2.0.2"
+build-script = "c3e63c57ab0d28633f522c4a056c3230e9399fda6e511954da81ebfd00b216b2"
+
+[[bans.build.bypass]]
+name = "tree-sitter"
+version = "=0.26.13"
+build-script = "5d98f69acadd0bfc2705d5171887b5a70266dcd2b8c1d8c0a56a599cf6a6bc75"
+
+[[bans.build.bypass]]
+name = "tree-sitter-language"
+version = "=0.1.7"
+build-script = "07d1534f4edcc3880b93e0c77d4b4c271ade13e392d72fe4f428b7c075d1c348"
+
+[[bans.build.bypass]]
+name = "tree-sitter-language-pack"
+version = "=1.14.3"
+build-script = "353d0eb7f902106a26f2e8a29ebd233b907c2e167cb582c96c5568429ad55930"
+
+[[bans.build.bypass]]
+name = "unicode-general-category"
+version = "=1.1.0"
+build-script = "a877183b60fdc9846063f7ed5a1dc23f8ef26e1ff4994bc4cfc7418ddb4ec48e"
+
+[[bans.build.bypass]]
+name = "wasm-bindgen"
+version = "=0.2.130"
+build-script = "363b0c2cf7b1353ff702898612ab98956a87fa85e943b41377627c08a053406a"
+
+[[bans.build.bypass]]
+name = "wasm-bindgen-shared"
+version = "=0.2.130"
+build-script = "2ad2b0d08ef35c6a9013b5488bdf568630f0fc517d10b47f3851ad5c6ef10da4"
+
+[[bans.build.bypass]]
+name = "winapi"
+version = "=0.3.9"
+build-script = "fa1782968d33345772093666220c7841c2fb4f6dd32fa47951c68a3a400a1a98"
+
+[[bans.build.bypass]]
+name = "winapi-i686-pc-windows-gnu"
+version = "=0.4.0"
+build-script = "4344ce95f51197e1377429cd9ef7a8e3f97d39546776705857991f2f9416f545"
+
+[[bans.build.bypass]]
+name = "winapi-x86_64-pc-windows-gnu"
+version = "=0.4.0"
+build-script = "b4ab421e1dc98159dd4440813cdaf7d9ea98278324bc6118d0f7cf378933f371"
+
+[[bans.build.bypass]]
+name = "windows_aarch64_gnullvm"
+version = "=0.52.6"
+build-script = "6d40bd2c0ed4cbea5126dfcd89d72f229c7d986540cbf0dc34acc1017f1de20f"
+
+[[bans.build.bypass]]
+name = "windows_aarch64_gnullvm"
+version = "=0.53.1"
+build-script = "6d40bd2c0ed4cbea5126dfcd89d72f229c7d986540cbf0dc34acc1017f1de20f"
+
+[[bans.build.bypass]]
+name = "windows_aarch64_msvc"
+version = "=0.52.6"
+build-script = "6d40bd2c0ed4cbea5126dfcd89d72f229c7d986540cbf0dc34acc1017f1de20f"
+
+[[bans.build.bypass]]
+name = "windows_aarch64_msvc"
+version = "=0.53.1"
+build-script = "6d40bd2c0ed4cbea5126dfcd89d72f229c7d986540cbf0dc34acc1017f1de20f"
+
+[[bans.build.bypass]]
+name = "windows_i686_gnu"
+version = "=0.52.6"
+build-script = "6d40bd2c0ed4cbea5126dfcd89d72f229c7d986540cbf0dc34acc1017f1de20f"
+
+[[bans.build.bypass]]
+name = "windows_i686_gnu"
+version = "=0.53.1"
+build-script = "6d40bd2c0ed4cbea5126dfcd89d72f229c7d986540cbf0dc34acc1017f1de20f"
+
+[[bans.build.bypass]]
+name = "windows_i686_gnullvm"
+version = "=0.52.6"
+build-script = "6d40bd2c0ed4cbea5126dfcd89d72f229c7d986540cbf0dc34acc1017f1de20f"
+
+[[bans.build.bypass]]
+name = "windows_i686_gnullvm"
+version = "=0.53.1"
+build-script = "6d40bd2c0ed4cbea5126dfcd89d72f229c7d986540cbf0dc34acc1017f1de20f"
+
+[[bans.build.bypass]]
+name = "windows_i686_msvc"
+version = "=0.52.6"
+build-script = "6d40bd2c0ed4cbea5126dfcd89d72f229c7d986540cbf0dc34acc1017f1de20f"
+
+[[bans.build.bypass]]
+name = "windows_i686_msvc"
+version = "=0.53.1"
+build-script = "6d40bd2c0ed4cbea5126dfcd89d72f229c7d986540cbf0dc34acc1017f1de20f"
+
+[[bans.build.bypass]]
+name = "windows_x86_64_gnu"
+version = "=0.52.6"
+build-script = "6d40bd2c0ed4cbea5126dfcd89d72f229c7d986540cbf0dc34acc1017f1de20f"
+
+[[bans.build.bypass]]
+name = "windows_x86_64_gnu"
+version = "=0.53.1"
+build-script = "6d40bd2c0ed4cbea5126dfcd89d72f229c7d986540cbf0dc34acc1017f1de20f"
+
+[[bans.build.bypass]]
+name = "windows_x86_64_gnullvm"
+version = "=0.52.6"
+build-script = "6d40bd2c0ed4cbea5126dfcd89d72f229c7d986540cbf0dc34acc1017f1de20f"
+
+[[bans.build.bypass]]
+name = "windows_x86_64_gnullvm"
+version = "=0.53.1"
+build-script = "6d40bd2c0ed4cbea5126dfcd89d72f229c7d986540cbf0dc34acc1017f1de20f"
+
+[[bans.build.bypass]]
+name = "windows_x86_64_msvc"
+version = "=0.52.6"
+build-script = "6d40bd2c0ed4cbea5126dfcd89d72f229c7d986540cbf0dc34acc1017f1de20f"
+
+[[bans.build.bypass]]
+name = "windows_x86_64_msvc"
+version = "=0.53.1"
+build-script = "6d40bd2c0ed4cbea5126dfcd89d72f229c7d986540cbf0dc34acc1017f1de20f"
+
+[[bans.build.bypass]]
+name = "wit-bindgen"
+version = "=0.57.1"
+build-script = "99b4276049457d3ea1d304277d66b0ff1abba0b9b1f5d60a5e25bdd3fd897a91"
+
+[[bans.build.bypass]]
+name = "zerocopy"
+version = "=0.8.65"
+build-script = "075d31f4f99cf4e42132e9c3652c846de832576e2f18be281b16405235644fcd"
+
+[[bans.build.bypass]]
+name = "zmij"
+version = "=1.0.23"
+build-script = "ad320bc635887879bdbbf1b9322da4a157ec2c5a4243bd7c2cf9b6884a3b2a41"
+
+[[bans.build.bypass]]
+name = "zstd-safe"
+version = "=7.4.2"
+build-script = "2342e59833e2ebca2980884d4f242a6bf1b0143037c212e05514626ad5213505"
+
+[[bans.build.bypass]]
+name = "zstd-sys"
+version = "=2.2.0+zstd.1.6.0"
+build-script = "1a5d78f7bc6cfe266bb0c1e09442e36ffcbfeec710f574e6cdadf3638be7429b"
+
+[[bans.build.bypass]]
+name = "process-wrap"
+version = "=10.0.2"
+allow-globs = ["tests/**"]
+
+[[bans.build.bypass]]
+name = "rustls-platform-verifier"
+version = "=0.7.1"
+allow-globs = ["src/tests/**"]
+
+[[bans.build.bypass]]
+name = "unicode-normalization"
+version = "=0.1.26"
+allow-globs = ["scripts/**"]
+
+[[bans.build.bypass]]
+name = "untrusted"
+version = "=0.9.0"
+allow-globs = ["mk/**"]
+
+[[bans.build.bypass]]
+name = "tracing"
+version = "=0.1.44"
+allow-globs = ["test-macros/bin/**"]
+
+[[bans.build.bypass]]
+name = "walkdir"
+version = "=2.5.1"
+allow-globs = ["compare/**"]
+
+[[bans.build.bypass]]
+name = "wasm-bindgen-macro"
+version = "=0.2.130"
+allow-globs = ["src/*.js"]

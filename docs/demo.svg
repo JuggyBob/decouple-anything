@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-label="decouple-anything terminal demo using real captured CLI output">
+  <title>decouple-anything — terminal demo (real captured CLI output)</title>
+  <desc>Dark rounded terminal window with amber commands, real JSON result envelopes captured in reports/cli/w2b/cli-help.log and reports/cli/w2b/cli-status-json.log, and a green completion cursor. No invented statuses or hashes.</desc>
+
+  <!-- Window chrome -->
+  <rect x="16" y="16" width="1168" height="568" rx="14" fill="#0b0f14" stroke="#2b3440" stroke-width="1"/>
+  <path d="M30,16 L1170,16 A14,14 0 0 1 1184,30 L1184,68 L16,68 L16,30 A14,14 0 0 1 30,16 Z" fill="#161d27"/>
+  <line x1="16" y1="68" x2="1184" y2="68" stroke="#2b3440" stroke-width="1"/>
+
+  <!-- Standard window controls -->
+  <circle cx="42" cy="42" r="6" fill="#ff5f56"/>
+  <circle cx="64" cy="42" r="6" fill="#ffbd2e"/>
+  <circle cx="86" cy="42" r="6" fill="#27c93f"/>
+  <text x="600" y="47" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#8b98a9">decouple-anything — terminal demo</text>
+
+  <!-- Terminal body: commands in amber, real captured output in light grey -->
+  <g font-family="Cascadia Code, Consolas, 'Courier New', monospace" font-size="12.5" xml:space="preserve">
+    <text x="40" y="100" fill="#ffb454">$ decouple-anything --help</text>
+    <text x="40" y="118" fill="#c8d3de">Deterministic monolith decomposition with parity and performance proofs</text>
+    <text x="40" y="136" fill="#c8d3de">Usage: decouple-anything.exe [OPTIONS] &lt;COMMAND&gt;</text>
+    <text x="40" y="154" fill="#c8d3de">Commands:</text>
+    <text x="40" y="172" fill="#c8d3de">  setup    Validate local prerequisites without network access.</text>
+    <text x="40" y="190" fill="#c8d3de">  analyze  Parse the monolith and produce a coupling graph.</text>
+    <text x="40" y="208" fill="#c8d3de">  gate     Apply the total fail-closed gate mapping and evaluate sealed holdouts.</text>
+    <text x="40" y="226" fill="#c8d3de">  undo     Restore the pre-state byte-for-byte under the global promotion lock.</text>
+
+    <text x="40" y="262" fill="#ffb454">$ decouple-anything --format json status</text>
+
+    <!-- Exact JSON from reports/cli/w2b/cli-status-json.log, wrapped only at comma boundaries -->
+    <text x="40" y="280" fill="#c8d3de">{"contractVersion":"v1.0.0","layer":"cli","verdict":"INCONCLUSIVE","exitCode":8,</text>
+    <text x="40" y="298" fill="#c8d3de">"status":"INCONCLUSIVE","confidence":"low",</text>
+    <text x="40" y="316" fill="#c8d3de">"honesty":{"scope":"same on 1 recorded cases, not globally","recordedCases":1},</text>
+    <text x="40" y="334" fill="#c8d3de">"unverified":[{"caseId":"no-stored-parity-lock",</text>
+    <text x="40" y="352" fill="#c8d3de">"reason":"the single recorded case is this invocation's configuration resolution; no stored parity cases were replayed"}],</text>
+    <text x="40" y="370" fill="#c8d3de">"data":{"command":"status","config":{"contractVersion":"v1.0.0","format":"json",</text>
+    <text x="40" y="388" fill="#c8d3de">"languages":["javascript","python","typescript"],"posted":false,"redact":true,</text>
+    <text x="40" y="406" fill="#c8d3de">"stateRelative":".decouple/state","worktreeRelative":".decouple/worktree"},</text>
+    <text x="40" y="424" fill="#c8d3de">"contractVersion":"v1.0.0","family":"cli","flags":[{"name":"project","value":"."},</text>
+    <text x="40" y="442" fill="#c8d3de">{"name":"config","value":".decouple/config.toml"},{"name":"format","value":"json"}],</text>
+    <text x="40" y="460" fill="#c8d3de">"layer":"cli","mcpTool":"status","recordedCases":1},</text>
+    <text x="40" y="478" fill="#c8d3de">"errors":[],"taintBlocked":false,"requiresFreshSession":false,"approvalToken":null,</text>
+    <text x="40" y="496" fill="#c8d3de">"posted":false,"truncated":false}</text>
+
+    <!-- Completion prompt with green cursor (visual element, not a status claim) -->
+    <text x="40" y="532" fill="#ffb454">$ </text>
+    <text x="59" y="532" fill="#5fd38a">█</text>
+  </g>
+</svg>

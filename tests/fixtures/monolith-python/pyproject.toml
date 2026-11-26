@@ -1,0 +1,5 @@
+[project]
+name = "decouple-w1a-monolith-python-fixture"
+version = "0.0.0"
+description = "Deterministic W1a Python fixture; data only, never installed or executed by the product."
+requires-python = ">=3.11"
