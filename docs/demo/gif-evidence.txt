@@ -1,0 +1,13 @@
+path=docs/demo.gif
+bytes=961527
+sha256=19463d3e0bbb6ee328dafd891fe82864c4cd88eb9f6162808ed220167f6d9a8d
+width=760
+height=280
+frameCount=6
+delayCentiseconds=90
+delaySeconds=0.9
+loop=infinite
+source1=reports/cli/w2b/cli-help.log
+source2=reports/cli/w2b/cli-status-json.log
+lzwMinCodeSize=2
+note=all text copied from real captured product output; no invented status or hash

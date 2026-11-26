@@ -13,6 +13,8 @@
 //!   `open_with`, `rename`, `set_permissions`, `symlink_metadata`, `read_link`)
 //! - <https://docs.rs/cap-std/4.0.3/cap_std/fs/struct.File.html> (`sync_all`, `set_permissions`)
 //! - <https://docs.rs/cap-std/4.0.3/cap_std/fn.ambient_authority.html>
+//! - <https://docs.rs/cap-std/4.0.3/cap_std/fs/trait.PermissionsExt.html> (`from_mode`, Unix only)
+//! - <https://docs.rs/cap-primitives/4.0.3/cap_primitives/fs/trait.PermissionsExt.html>
 
 use std::collections::BTreeSet;
 use std::io::Write;
@@ -212,9 +214,10 @@ impl AtomicWriter {
 
 #[cfg(unix)]
 fn set_mode(file: &File, mode: u32) -> Result<(), ApplyError> {
-    use std::os::unix::fs::PermissionsExt;
-
-    use cap_std::fs::Permissions;
+    // cap_std::fs::Permissions is not std::fs::Permissions; its Unix `from_mode`
+    // constructor is supplied by cap_std::fs::PermissionsExt, re-exported from
+    // cap-primitives 4.0.3. See BUG-019.
+    use cap_std::fs::{Permissions, PermissionsExt};
 
     file.set_permissions(Permissions::from_mode(mode))
         .map_err(|error| ApplyError::Io {
