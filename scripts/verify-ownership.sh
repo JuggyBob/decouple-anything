@@ -80,6 +80,8 @@ scaffold|deny|src/bin/decouple-anything.rs
 scaffold|deny|src/bin/stdio.rs
 scaffold|allow|scripts/build.sh
 scaffold|allow|scripts/verify-all.sh
+scaffold|allow|docs/demo.gif
+scaffold|allow|reports/scaffold/w5/**
 permissions-auditor|allow|reports/permissions/**
 security|allow|src/security/**
 security|allow|SECURITY.md
@@ -141,6 +143,7 @@ mutation-verifier|allow|tests/_mutation-verification/**
 mutation-verifier|deny|src/**
 mutation-verifier|deny|contracts/holdouts/**
 golden-docs-ci|allow|docs/**
+golden-docs-ci|deny|docs/demo.gif
 golden-docs-ci|deny|docs/adr/**
 golden-docs-ci|deny|docs/contracts/**
 golden-docs-ci|deny|docs/THREAT_MODEL.md
