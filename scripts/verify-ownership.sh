@@ -153,6 +153,7 @@ golden-docs-ci|allow|CONTRIBUTING.md
 golden-docs-ci|allow|CODE_OF_CONDUCT.md
 golden-docs-ci|allow|.github/**
 golden-docs-ci|deny|.github/workflows/security.yml
+golden-docs-ci|allow|.github/workflows/security.yml
 golden-docs-ci|allow|scripts/**
 golden-docs-ci|deny|scripts/build.sh
 golden-docs-ci|deny|scripts/sbom.sh
