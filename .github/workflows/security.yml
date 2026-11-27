@@ -33,7 +33,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          docker run --rm -v "$PWD:/repo" -w /repo zricethezav/gitleaks:latest detect --no-git --source . --config security/gitleaks.toml
+          docker run --rm -v "$PWD:/repo" -w /repo zricethezav/gitleaks:v8.30.1 detect --no-git --source /repo --config /repo/security/gitleaks.toml
       - name: SBOM
         shell: bash
         run: bash scripts/sbom.sh
