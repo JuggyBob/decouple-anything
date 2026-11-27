@@ -27,4 +27,5 @@ paths = [
   '''src/security/redaction\.rs$''',
   '''tests/unit/security/redaction\.rs$''',
   '''tests/unit/security/w3_api\.rs$''',
+  '''(^|/)target/''',
 ]
