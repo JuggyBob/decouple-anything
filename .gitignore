@@ -45,3 +45,7 @@ Thumbs.db
 .idea/
 .vscode/*
 !.vscode/settings.json
+mutants.out/
+mutants.out.old/
+tests/_mutation-verification/
+tests/_audit-report.md
