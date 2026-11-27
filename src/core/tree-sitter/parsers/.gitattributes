@@ -1,0 +1,3 @@
+# Vendored, @generated tree-sitter grammar assets; exclude from GitHub Linguist language stats.
+*.c linguist-generated=true -linguist-detectable
+*.h linguist-generated=true -linguist-detectable
