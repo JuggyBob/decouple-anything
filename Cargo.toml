@@ -4,6 +4,10 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
 license = "MIT"
+description = "Deterministic monolith decomposition with parity and performance proofs"
+repository = "https://github.com/JuggyBob/decouple-anything"
+homepage = "https://github.com/JuggyBob/decouple-anything"
+documentation = "https://github.com/JuggyBob/decouple-anything/blob/main/docs/cli.md"
 exclude = [
   "AGENTS.md",
   "FINAL_BUILD_PROMPT.md",
@@ -17,6 +21,12 @@ exclude = [
   "reports/**",
   "docs/adr/**",
   "docs/contracts/**",
+  "docs/demo.gif",
+  "docs/demo.svg",
+  "docs/demo/frames/",
+  "docs/demo/build-gif.ps1",
+  "docs/demo/gif-evidence.txt",
+  "docs/demo/make-gif.ps1",
   "contracts/holdouts/**",
   "contracts/receipts/**",
   "contracts/golden-manifest.sha256",
