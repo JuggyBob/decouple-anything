@@ -78,19 +78,8 @@ scripts/docs-validate.sh
 scripts/sbom.sh
 scripts/e2e.sh
 
-target_dir="${CARGO_TARGET_DIR:?CARGO_TARGET_DIR must be set to the retained target directory}"
-if [[ ! -d "$target_dir" ]]; then
-  printf 'retained target directory is missing: %s\n' "$target_dir" >&2
-  exit 1
-fi
-if ! target_bytes="$(du -sb "$target_dir" 2>/dev/null | awk '{print $1}')"; then
-  target_bytes="$(find "$target_dir" -type f -exec wc -c {} + | awk '{s+=$1} END {print s+0}')"
-fi
-target_entries="$(find "$target_dir" -mindepth 1 -maxdepth 1 | wc -l | tr -d '[:space:]')"
-printf 'retained target dir: %s\n' "$target_dir"
-printf 'retained target bytes: %s\n' "$target_bytes"
-printf 'retained target top-level entries: %s\n' "$target_entries"
-
+# Build output is disposable; the retained-target assertion was removed by owner
+# direction on 2026-11-29. The project-local target directory must still stay absent.
 if [[ -e target ]]; then
   printf 'project-local target directory must remain absent: target\n' >&2
   exit 1
