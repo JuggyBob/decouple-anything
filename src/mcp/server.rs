@@ -1202,7 +1202,7 @@ impl ServerHandler for DecoupleServer {
             .enable_resources_list_changed()
             .build();
         ServerConfig::new(capabilities)
-            .with_server_info(Implementation::new("decouple-anything", "0.1.0"))
+            .with_server_info(Implementation::new("decouple-anything", "0.1.1"))
             .with_instructions(FrozenContract::get().instructions.clone())
     }
 

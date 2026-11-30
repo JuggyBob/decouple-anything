@@ -5,7 +5,7 @@
 <h1 align="center">decouple-anything</h1>
 
 <p align="center">
-  <a href="https://github.com/JuggyBob/decouple-anything"><img src="https://img.shields.io/badge/version-0.1.0-111111?style=flat&colorA=111111&colorB=b34a1a" alt="version"></a>
+  <a href="https://github.com/JuggyBob/decouple-anything"><img src="https://img.shields.io/badge/version-0.1.1-111111?style=flat&colorA=111111&colorB=b34a1a" alt="version"></a>
   <a href="https://github.com/JuggyBob/decouple-anything"><img src="https://img.shields.io/badge/MSRV-1.88-111111?style=flat&colorA=111111&colorB=b34a1a" alt="MSRV"></a>
   <a href="https://github.com/JuggyBob/decouple-anything"><img src="https://img.shields.io/badge/edition-2024-111111?style=flat&colorA=111111&colorB=b34a1a" alt="edition"></a>
   <a href="https://github.com/JuggyBob/decouple-anything"><img src="https://img.shields.io/badge/contract-v1.0.0-111111?style=flat&colorA=111111&colorB=b34a1a" alt="contract"></a>
@@ -95,13 +95,11 @@ args = ["mcp"]
 
 ## Status and disclosed exceptions
 
-Canonical status is **BLOCKED** for human-only release prerequisites.
-
 G4 waived by owner DECISION 059; clean-copy verification not performed.
 
 Coverage is not proven. Owner DECISION 034 records the exception with these honest numbers: core 82.5325%, parity/gate 33.0354%, security 97.7237%, perf 89.3015%. Mutation testing is permanently waived by owner DECISION 031; partial runs are archived as PARTIAL, not a passing score.
 
-Human-only prerequisites remain BLOCKED: first crates.io publish, signed tag, trusted publisher, branch protection, PVR, and immutable releases. The private repository mirror is not a public release.
+Release prerequisites in place: crates.io publishing, trusted publishing, branch protection, PVR, and immutable releases. The signed tag was skipped by owner decision; no signed tag exists. The private repository mirror is not itself a release.
 
 ## Security
 

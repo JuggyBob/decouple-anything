@@ -47,7 +47,7 @@ fn main() -> ExitCode {
         return ExitCode::SUCCESS;
     }
     if arguments.iter().any(|argument| argument == "--version") {
-        println!("0.1.0");
+        println!("0.1.1");
         return ExitCode::SUCCESS;
     }
     match run() {
