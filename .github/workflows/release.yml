@@ -1,0 +1,97 @@
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: build ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            bin_ext: ""
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            bin_ext: ""
+          - os: macos-latest
+            target: x86_64-apple-darwin
+            bin_ext: ""
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            bin_ext: ".exe"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.88.0
+        with:
+          targets: ${{ matrix.target }}
+      - name: Build release binaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo build --locked --release --bins --target "${{ matrix.target }}"
+      - name: Package binaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="stage-${{ matrix.target }}"
+          mkdir -p "$stage"
+          for bin in decouple-anything prefetch-parsers stdio; do
+            cp "target/${{ matrix.target }}/release/${bin}${{ matrix.bin_ext }}" "$stage/"
+          done
+          tar -czf "decouple-anything-${{ github.ref_name }}-${{ matrix.target }}.tar.gz" -C "$stage" .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: assets-${{ matrix.target }}
+          path: decouple-anything-*.tar.gz
+          if-no-files-found: error
+
+  github-release:
+    name: github release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum *.tar.gz > SHA256SUMS
+      - name: Wait for crates.io version
+        shell: bash
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          version="${TAG#v}"
+          for attempt in $(seq 1 12); do
+            if cargo info "decouple-anything@${version}" >/dev/null 2>&1; then
+              printf 'crates.io has decouple-anything %s\n' "$version"
+              exit 0
+            fi
+            printf 'crates.io version %s not visible yet (attempt %s)\n' "$version" "$attempt" >&2
+            sleep 30
+          done
+          printf 'crates.io version %s did not appear; release not created\n' "$version" >&2
+          exit 1
+      - name: Create GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          gh release create "$TAG" dist/* --title "$TAG" --generate-notes
