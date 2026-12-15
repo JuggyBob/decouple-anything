@@ -1,0 +1,56 @@
+---
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const links = [
+  { href: '#features', label: 'Features' },
+  { href: '#pipeline', label: 'Pipeline' },
+  { href: '#demo', label: 'Demo' },
+  { href: '#install', label: 'Install' },
+  { href: 'https://github.com/JuggyBob/decouple-anything', label: 'GitHub', external: true },
+];
+---
+<header class="fixed top-0 inset-x-0 z-50 border-b border-white/5 nav-glass">
+  <nav class="mx-auto max-w-7xl px-5 sm:px-8 h-16 flex items-center justify-between gap-3" aria-label="Main">
+    <a href={base} class="flex items-center gap-2.5 font-semibold tracking-tight text-[15px] min-w-0">
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="#2d81ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="7" r="3.5"/><circle cx="7" cy="23" r="3.5"/><circle cx="25" cy="23" r="3.5"/><path d="M13.8 9.8 9 20M18.2 9.8 23 20M10.5 23h11"/></svg>
+      <span class="truncate min-w-0">Decouple <span class="text-app-soft">Anything</span></span>
+    </a>
+    <div class="hidden md:flex items-center gap-6 lg:gap-8 text-sm text-fog">
+      {links.map(l => (
+        <a href={l.href} class="hover:text-cream transition-colors" {...(l.external ? { target: '_blank', rel: 'noopener' } : {})}>{l.label}</a>
+      ))}
+    </div>
+    <div class="flex items-center gap-2.5 shrink-0">
+      <a href="https://github.com/JuggyBob/decouple-anything/releases/latest" target="_blank" rel="noopener" class="btn-primary hidden sm:inline-flex rounded-full px-4 py-2 text-sm font-semibold"><span>Download v0.1.1</span></a>
+      <button type="button" class="burger md:hidden" data-burger aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu">
+        <span class="burger-line"></span><span class="burger-line"></span><span class="burger-line"></span>
+      </button>
+    </div>
+  </nav>
+  <div id="mobile-menu" class="mobile-menu md:hidden border-t border-white/5" data-mobile-menu>
+    <div>
+      <div class="mx-auto max-w-7xl px-5 py-4 flex flex-col gap-1 text-[15px] text-fog">
+        {links.map(l => (
+          <a href={l.href} class="rounded-lg px-3 py-2.5 hover:text-cream hover:bg-white/5 transition-colors" {...(l.external ? { target: '_blank', rel: 'noopener' } : {})}>{l.label}</a>
+        ))}
+        <a href="https://github.com/JuggyBob/decouple-anything/releases/latest" target="_blank" rel="noopener" class="btn-primary mt-2 inline-flex justify-center rounded-full px-4 py-2.5 text-sm font-semibold"><span>Download v0.1.1</span></a>
+      </div>
+    </div>
+  </div>
+  <script is:inline>
+    (() => {
+      const btn = document.querySelector('[data-burger]');
+      const menu = document.querySelector('[data-mobile-menu]');
+      if (!btn || !menu) return;
+      btn.addEventListener('click', () => {
+        const open = menu.classList.toggle('open');
+        btn.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        menu.classList.remove('open');
+        btn.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }));
+    })();
+  </script>
+</header>
