@@ -1,0 +1,40 @@
+---
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+---
+<footer class="border-t border-white/5 mt-24">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 py-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 text-sm">
+    <div class="min-w-0">
+      <p class="font-mono text-xs tracking-widest text-fog uppercase mb-3">Decouple Anything</p>
+      <p class="text-fog leading-relaxed">Proof-carrying monolith decomposition. Built in Rust — CLI and stdio MCP.</p>
+      <p class="mt-3 font-mono text-xs text-app-soft">Built in Rust · CLI + stdio MCP</p>
+    </div>
+    <div>
+      <p class="font-mono text-xs tracking-widest text-fog uppercase mb-3">Project</p>
+      <ul class="space-y-2 text-fog">
+        <li><a class="hover:text-cream transition-colors" href="https://github.com/JuggyBob/decouple-anything" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a class="hover:text-cream transition-colors" href="https://github.com/JuggyBob/decouple-anything/issues" target="_blank" rel="noopener">Issues</a></li>
+        <li><a class="hover:text-cream transition-colors" href="https://github.com/JuggyBob/decouple-anything/releases/tag/v0.1.1" target="_blank" rel="noopener">Releases</a></li>
+        <li><a class="hover:text-cream transition-colors" href="https://crates.io/crates/decouple-anything" target="_blank" rel="noopener">crates.io</a></li>
+        <li><a class="hover:text-cream transition-colors" href="https://github.com/JuggyBob/decouple-anything/blob/main/docs/cli.md" target="_blank" rel="noopener">CLI docs</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="font-mono text-xs tracking-widest text-fog uppercase mb-3">Explore</p>
+      <ul class="space-y-2 text-fog">
+        <li><a class="hover:text-cream transition-colors" href="#features">Features</a></li>
+        <li><a class="hover:text-cream transition-colors" href="#pipeline">Pipeline</a></li>
+        <li><a class="hover:text-cream transition-colors" href="#demo">Demo</a></li>
+        <li><a class="hover:text-cream transition-colors" href="#install">Install</a></li>
+      </ul>
+    </div>
+    <div class="min-w-0">
+      <p class="font-mono text-xs tracking-widest text-fog uppercase mb-3">Install</p>
+      <ul class="space-y-2 text-fog">
+        <li><a class="hover:text-cream transition-colors" href="https://github.com/JuggyBob/decouple-anything/releases/latest" target="_blank" rel="noopener">Latest release (v0.1.1)</a></li>
+        <li><code class="font-mono text-xs text-cream/80 break-all">cargo install decouple-anything --locked</code></li>
+        <li>License: <span class="text-cream/80">No license specified</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/5 py-5 px-5 text-center font-mono text-xs text-fog/60">© JuggyBob · Decouple Anything v0.1.1 — forged in Rust.</div>
+</footer>

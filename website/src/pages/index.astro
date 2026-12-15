@@ -1,0 +1,201 @@
+---
+import Base from '../layouts/Base.astro';
+import TerminalHero from '../components/TerminalHero';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const quickstart = "decouple-anything setup\ndecouple-anything --format json analyze\ndecouple-anything --format json seams\ndecouple-anything --format json plan\ndecouple-anything --format json gate\ndecouple-anything mcp";
+const mcpSnippet = "// Claude Code / Desktop — .mcp.json\n{\n  \"mcpServers\": {\n    \"decouple\": {\n      \"type\": \"stdio\",\n      \"command\": \"/absolute/path/decouple-anything\",\n      \"args\": [\"mcp\"],\n      \"env\": {}\n    }\n  }\n}";
+---
+<Base title="Decouple Anything — Built in Rust · CLI + stdio MCP" description="Decouple Anything — a native Rust CLI and stdio MCP server that decomposes monoliths into bounded contexts with parity and performance proofs.">
+  <section class="relative overflow-hidden pt-32 pb-16 sm:pt-44">
+    <div class="grid-bg absolute inset-0"></div>
+    <div class="aurora absolute -top-40 left-1/2 h-[480px] w-[820px] max-w-none rounded-full bg-app/15 blur-[140px] pointer-events-none"></div>
+    <div class="cursor-glow absolute inset-0 pointer-events-none" data-cursor-glow></div>
+    <div class="absolute top-64 -right-32 h-96 w-96 rounded-full bg-app-deep/10 blur-[120px] pointer-events-none"></div>
+    <div class="relative mx-auto max-w-7xl px-5 sm:px-8 grid lg:grid-cols-12 gap-14 items-center">
+      <div class="lg:col-span-5 min-w-0">
+        <p class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] sm:text-xs text-fog max-w-full">
+          <span class="h-1.5 w-1.5 rounded-full bg-app shrink-0"></span><span class="truncate min-w-0">Built in Rust · v0.1.1 · CLI + stdio MCP · No license specified</span>
+        </p>
+        <h1 class="mt-6 text-[2.55rem] sm:text-6xl xl:text-7xl font-semibold tracking-tight leading-[1.05] sm:leading-[1.02]">
+          Monoliths in.<br />
+          <span class="bg-gradient-to-r from-app via-app-soft to-app-deep bg-clip-text text-transparent text-glow">Provable modules out.</span>
+        </h1>
+        <p class="mt-6 text-lg text-fog leading-relaxed max-w-xl">decouple-anything is a native Rust CLI and stdio MCP server that decomposes monoliths into bounded contexts — a coupling graph first, then a staged plan, with behavior parity and performance proofs, fail-closed refactor gates, and byte-exact undo.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="https://github.com/JuggyBob/decouple-anything/releases/latest" target="_blank" rel="noopener" class="btn-primary rounded-full px-6 py-3 font-semibold"><span>Download v0.1.1</span></a>
+          <a href="#features" class="btn-ghost rounded-full border border-white/15 px-6 py-3 font-medium"><span>Explore the pipeline</span></a>
+        </div>
+        <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-lg">
+          <div class="min-w-0"><p class="font-mono text-2xl sm:text-3xl text-cream">33</p><p class="font-mono text-[11px] uppercase tracking-widest text-fog mt-1">CLI commands</p></div>
+          <div class="min-w-0"><p class="font-mono text-2xl sm:text-3xl text-cream">16</p><p class="font-mono text-[11px] uppercase tracking-widest text-fog mt-1">MCP tools</p></div>
+          <div class="min-w-0"><p class="font-mono text-2xl sm:text-3xl text-cream">8</p><p class="font-mono text-[11px] uppercase tracking-widest text-fog mt-1">pipeline stages</p></div>
+          <div class="min-w-0"><p class="font-mono text-2xl sm:text-3xl text-cream">4</p><p class="font-mono text-[11px] uppercase tracking-widest text-fog mt-1">platform binaries</p></div>
+        </div>
+        <p class="mt-8 font-mono text-xs text-fog/70">Native Rust · edition 2024 · MSRV 1.88 · No license specified</p>
+      </div>
+      <div class="lg:col-span-7 min-w-0 tilt-perspective" data-tilt>
+        <TerminalHero client:load />
+        <p class="mt-3 font-mono text-[11px] text-fog/60 text-center">Live typed session — the same commands, straight from the README. Reduced-motion visitors get the full static transcript.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pipeline" class="scroll-mt-28 mx-auto max-w-7xl px-5 sm:px-8 pt-6 pb-4">
+    <p class="font-mono text-xs tracking-[0.25em] uppercase text-app-soft" data-reveal>Pipeline</p>
+    <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight" data-reveal>How it flows</h2>
+    <div class="mt-8 flex flex-wrap items-center gap-3" data-reveal>
+        <span class="glass rounded-full px-4 py-2 font-mono text-sm text-cream whitespace-nowrap">Monolith</span>
+        <span class="text-app-soft font-mono" aria-hidden="true">→</span>
+        <span class="glass rounded-full px-4 py-2 font-mono text-sm text-cream whitespace-nowrap">Coupling graph</span>
+        <span class="text-app-soft font-mono" aria-hidden="true">→</span>
+        <span class="glass rounded-full px-4 py-2 font-mono text-sm text-cream whitespace-nowrap">Seam plan</span>
+        <span class="text-app-soft font-mono" aria-hidden="true">→</span>
+        <span class="glass rounded-full px-4 py-2 font-mono text-sm text-cream whitespace-nowrap">Staged apply</span>
+        <span class="text-app-soft font-mono" aria-hidden="true">→</span>
+        <span class="glass rounded-full px-4 py-2 font-mono text-sm text-cream whitespace-nowrap">Parity</span>
+        <span class="text-app-soft font-mono" aria-hidden="true">→</span>
+        <span class="glass rounded-full px-4 py-2 font-mono text-sm text-cream whitespace-nowrap">Performance</span>
+        <span class="text-app-soft font-mono" aria-hidden="true">→</span>
+        <span class="glass rounded-full px-4 py-2 font-mono text-sm text-cream whitespace-nowrap">Gate</span>
+        <span class="text-app-soft font-mono" aria-hidden="true">→</span>
+        <span class="glass rounded-full px-4 py-2 font-mono text-sm text-cream whitespace-nowrap">Undo</span>
+    </div>
+    <p class="mt-5 text-fog max-w-3xl leading-relaxed" data-reveal>Every stage is previewable before it applies, and every result envelope carries layer, verdict and exitCode — a mismatch is an internal error, not a pass.</p>
+  </section>
+
+  <section id="features" class="scroll-mt-28 mx-auto max-w-7xl px-5 sm:px-8 pt-20 pb-4">
+    <p class="font-mono text-xs tracking-[0.25em] uppercase text-app-soft" data-reveal>Proof-carrying decomposition</p>
+    <h2 class="mt-3 text-4xl sm:text-5xl font-semibold tracking-tight" data-reveal>Every split earns its proof</h2>
+    <p class="mt-4 text-fog max-w-2xl leading-relaxed" data-reveal>Not a diagram and a shrug: decouple-anything records parity cases, measures performance, and refuses to call a refactor done until the gate says so.</p>
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="glass pop-card rounded-2xl p-6 min-w-0" data-reveal>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--app-soft)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 7.5 10.5 16M16.5 7.5 13.5 16M8.5 6h7"/></svg>
+        <h3 class="mt-4 text-lg font-semibold">Coupling graph first</h3>
+        <p class="mt-2 text-sm text-fog leading-relaxed">The monolith is parsed into a coupling graph before anyone touches a seam — cycles, hotspots and candidate bounded contexts come from the code, not from vibes.</p>
+      </div>
+      <div class="glass pop-card rounded-2xl p-6 min-w-0" data-reveal>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--app-soft)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z" stroke-linejoin="round"/><path d="M3 13l9 5 9-5"/></svg>
+        <h3 class="mt-4 text-lg font-semibold">Staged, previewable refactors</h3>
+        <p class="mt-2 text-sm text-fog leading-relaxed">Plan a step, dry-run it, then apply it. Each step is previewed against the plan before it lands, so a bad extraction is caught while it is still a diff.</p>
+      </div>
+      <div class="glass pop-card rounded-2xl p-6 min-w-0" data-reveal>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--app-soft)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke-linecap="round"/></svg>
+        <h3 class="mt-4 text-lg font-semibold">Parity proofs</h3>
+        <p class="mt-2 text-sm text-fog leading-relaxed">Behavior parity is recorded, stabilized and checked against locked cases — PARITY, DIFF, INCONCLUSIVE, STALE, TAMPERED, WEAK_LOCK or BLOCKED. No stored case, no claim.</p>
+      </div>
+      <div class="glass pop-card rounded-2xl p-6 min-w-0" data-reveal>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--app-soft)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 14a8 8 0 1 1 16 0" /><path d="M12 14l4-4"/><path d="M3 18h18"/></svg>
+        <h3 class="mt-4 text-lg font-semibold">Performance proofs</h3>
+        <p class="mt-2 text-sm text-fog leading-relaxed">Fingerprint, baseline, candidate measurement and comparison, with a CI mode — a module that gets slower gets caught by the same gate as one that changes behavior.</p>
+      </div>
+      <div class="glass pop-card rounded-2xl p-6 min-w-0" data-reveal>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--app-soft)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+        <h3 class="mt-4 text-lg font-semibold">Fail-closed gate, byte-exact undo</h3>
+        <p class="mt-2 text-sm text-fog leading-relaxed">Gate verdicts are disjoint: PASS, FAIL_PARITY, FAIL_PERF, FAIL_COUPLING or INCONCLUSIVE. Undo restores the pre-state byte-for-byte under a global promotion lock.</p>
+      </div>
+      <div class="glass pop-card rounded-2xl p-6 min-w-0" data-reveal>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--app-soft)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg>
+        <h3 class="mt-4 text-lg font-semibold">MCP-native, zero network</h3>
+        <p class="mt-2 text-sm text-fog leading-relaxed">decouple-anything mcp serves 16 tools over stdio JSON-RPC — stdout carries compact NDJSON only. No hosted model, no shell escape, no approval token, no runtime network.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" class="scroll-mt-28 mx-auto max-w-7xl px-5 sm:px-8 pt-20 pb-4">
+    <p class="font-mono text-xs tracking-[0.25em] uppercase text-app-soft" data-reveal>Demo</p>
+    <h2 class="mt-3 text-4xl sm:text-5xl font-semibold tracking-tight" data-reveal>From the shipped binary</h2>
+    <div class="mt-10 grid gap-6 lg:grid-cols-12 items-start">
+      <figure class="lg:col-span-7 min-w-0" data-reveal>
+        <div class="glass rounded-2xl overflow-hidden shadow-[0_40px_120px_-30px_rgba(var(--app-rgb),0.35)]">
+          <img src={base + 'img/terminal.webp'} alt="Captured decouple-anything terminal showing a typed --help command and its output" class="w-full h-auto block" loading="lazy" />
+        </div>
+        <figcaption class="mt-3 text-sm text-fog leading-relaxed">Captured decouple-anything terminal output — the real --help surface of the shipped CLI.</figcaption>
+      </figure>
+      <div class="lg:col-span-5 min-w-0 flex flex-col gap-4">
+        <div class="glass rounded-2xl p-5 min-w-0" data-reveal>
+          <p class="font-mono text-[11px] uppercase tracking-widest text-fog mb-3">Run it yourself</p>
+          <pre class="font-mono text-[13px] leading-relaxed text-cream/90 overflow-x-auto whitespace-pre">{quickstart}</pre>
+        </div>
+        <div class="callout p-5" data-reveal>
+          <p class="font-mono text-[11px] uppercase tracking-widest text-app-soft mb-2">Honest limits</p>
+          <p class="text-sm leading-relaxed">Disclosed in the README: coverage is not proven, and clean-copy verification was waived by owner decision. INCONCLUSIVE is a verdict here, never a pass dressed up.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mcp" class="scroll-mt-28 mx-auto max-w-7xl px-5 sm:px-8 pt-20 pb-4">
+    <div class="grid gap-8 lg:grid-cols-2 items-start">
+      <div class="min-w-0" data-reveal>
+        <p class="font-mono text-xs tracking-[0.25em] uppercase text-app-soft">MCP · stdio</p>
+        <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight">Wire it to your coding agent</h2>
+        <ul class="mt-6 space-y-4 text-[15px]">
+        <li class="flex gap-3 text-fog leading-relaxed"><span class="text-app-soft mt-0.5 shrink-0" aria-hidden="true">→</span><span>Exactly 16 MCP tools: status, session_open, analyze_coupling, list_seams, plan_step, preview_step, apply_step, parity_precheck, parity_check, parity_postcheck, perf_baseline, perf_compare, gate, undo, cancel_job, export_report.</span></li>
+        <li class="flex gap-3 text-fog leading-relaxed"><span class="text-app-soft mt-0.5 shrink-0" aria-hidden="true">→</span><span>Both legacy initialize / notifications/initialized and modern server/discover lifecycles are accepted. Logs go to stderr; stdout is protocol NDJSON only.</span></li>
+        <li class="flex gap-3 text-fog leading-relaxed"><span class="text-app-soft mt-0.5 shrink-0" aria-hidden="true">→</span><span>Repositories and tool output are treated as untrusted data: argv-only commands, cleared environments, redaction before hashing or logging, fail-closed taint handling.</span></li>
+        </ul>
+      </div>
+      <div class="glass rounded-2xl p-5 min-w-0 relative overflow-hidden" data-reveal>
+        <div class="absolute -top-20 -right-10 h-48 w-48 rounded-full bg-app/15 blur-[80px] pointer-events-none"></div>
+        <p class="font-mono text-[11px] uppercase tracking-widest text-fog mb-3">MCP harness config</p>
+        <pre class="relative font-mono text-[13px] leading-relaxed text-cream/90 overflow-x-auto whitespace-pre">{mcpSnippet}</pre>
+        <p class="relative mt-4 text-sm text-fog">Launch <code class="font-mono text-app-soft">decouple-anything mcp</code> and your agent gets the toolset over stdio — no server to host, no port to open.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="scroll-mt-28 mx-auto max-w-7xl px-5 sm:px-8 pt-20">
+    <div class="glass rounded-3xl p-5 sm:p-12 relative overflow-hidden" data-reveal>
+      <div class="absolute -top-24 right-0 h-64 w-64 rounded-full bg-app/15 blur-[100px] pointer-events-none"></div>
+      <p class="font-mono text-xs tracking-[0.25em] uppercase text-app-soft">Install</p>
+      <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight">Get Decouple Anything v0.1.1</h2>
+      <p class="mt-3 text-fog max-w-xl">Prebuilt binaries with checksums, or one cargo command. Built in Rust — CLI and stdio MCP in every build.</p>
+      <div class="relative mt-8 grid gap-4 md:grid-cols-3 items-stretch">
+        <div class="glass pop-card rounded-xl p-5 flex flex-col min-w-0">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-fog">Prebuilt binaries</p>
+          <p class="mt-2 text-sm text-fog leading-relaxed flex-1">macOS Intel + Apple Silicon, Windows x64 and Linux x64 tarballs. Every release ships a SHA256SUMS file — verify with sha256sum -c before unpacking.</p>
+          <div class="mt-4 flex flex-col gap-2">          <a href="https://github.com/JuggyBob/decouple-anything/releases/latest/download/decouple-anything-v0.1.1-aarch64-apple-darwin.tar.gz" target="_blank" rel="noopener" class="btn-ghost inline-flex rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-cream/90"><span>macOS · Apple Silicon</span></a>
+          <a href="https://github.com/JuggyBob/decouple-anything/releases/latest/download/decouple-anything-v0.1.1-x86_64-apple-darwin.tar.gz" target="_blank" rel="noopener" class="btn-ghost inline-flex rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-cream/90"><span>macOS · Intel</span></a>
+          <a href="https://github.com/JuggyBob/decouple-anything/releases/latest/download/decouple-anything-v0.1.1-x86_64-pc-windows-msvc.tar.gz" target="_blank" rel="noopener" class="btn-ghost inline-flex rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-cream/90"><span>Windows · x64</span></a>
+          <a href="https://github.com/JuggyBob/decouple-anything/releases/latest/download/decouple-anything-v0.1.1-x86_64-unknown-linux-gnu.tar.gz" target="_blank" rel="noopener" class="btn-ghost inline-flex rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-cream/90"><span>Linux · x64</span></a>
+          </div>
+        </div>
+        <div class="glass pop-card rounded-xl p-5 flex flex-col min-w-0">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-fog">Cargo</p>
+          <p class="mt-2 text-sm text-fog leading-relaxed flex-1">Native Rust CLI and stdio MCP server from crates.io. Run setup afterwards to validate local prerequisites without network access.</p>
+          <div class="mt-4 flex flex-col gap-2">          <div class="flex flex-col gap-2 rounded-lg bg-white/[0.04] border border-white/10 px-3 py-2 min-w-0">
+            <code class="font-mono text-[13px] leading-relaxed text-cream/90 break-all">cargo install decouple-anything --locked</code>
+            <button data-copy="cargo install decouple-anything --locked" class="font-mono text-xs text-fog hover:text-cream border border-white/10 rounded-md px-2 py-1 shrink-0 self-end">copy</button>
+          </div>
+          </div>
+        </div>
+        <div class="glass pop-card rounded-xl p-5 flex flex-col min-w-0">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-fog">From source</p>
+          <p class="mt-2 text-sm text-fog leading-relaxed flex-1">Clone the repo and install from the checkout with the committed lockfile — the same binary the releases are built from.</p>
+          <div class="mt-4 flex flex-col gap-2">          <div class="flex flex-col gap-2 rounded-lg bg-white/[0.04] border border-white/10 px-3 py-2 min-w-0">
+            <code class="font-mono text-[13px] leading-relaxed text-cream/90 break-all">git clone https://github.com/JuggyBob/decouple-anything.git && cargo install --path . --locked</code>
+            <button data-copy="git clone https://github.com/JuggyBob/decouple-anything.git && cargo install --path . --locked" class="font-mono text-xs text-fog hover:text-cream border border-white/10 rounded-md px-2 py-1 shrink-0 self-end">copy</button>
+          </div>
+          </div>
+        </div>
+      </div>
+      <div class="relative mt-6 callout p-5">
+        <p class="font-mono text-[11px] uppercase tracking-widest text-app-soft mb-2">License: no license specified</p>
+        <p class="text-sm leading-relaxed">This repository contains no LICENSE file, so this site claims no license for it. Cargo metadata declares MIT — until a LICENSE file lands upstream, treat usage rights as unspecified.</p>
+      </div>
+      <div class="relative mt-8 flex flex-wrap gap-3">
+        <a href="https://github.com/JuggyBob/decouple-anything/releases/latest" target="_blank" rel="noopener" class="btn-primary rounded-full px-6 py-3 font-semibold"><span>Download the latest release</span></a>
+        <a href="https://github.com/JuggyBob/decouple-anything" target="_blank" rel="noopener" class="btn-ghost rounded-full border border-white/15 px-6 py-3 font-medium"><span>Star on GitHub</span></a>
+      </div>
+    </div>
+  </section>
+  <script is:inline>
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        navigator.clipboard.writeText(btn.getAttribute('data-copy') || '');
+        const old = btn.textContent; btn.textContent = 'copied';
+        setTimeout(() => { btn.textContent = old; }, 1600);
+      });
+    });
+  </script>
+</Base>
