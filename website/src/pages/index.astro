@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import TerminalHero from '../components/TerminalHero';
+import { assetFor, assetUrl, releaseTag, releaseUrl } from '../data/release';
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const quickstart = "decouple-anything setup\ndecouple-anything --format json analyze\ndecouple-anything --format json seams\ndecouple-anything --format json plan\ndecouple-anything --format json gate\ndecouple-anything mcp";
 const mcpSnippet = "// Claude Code / Desktop — .mcp.json\n{\n  \"mcpServers\": {\n    \"decouple\": {\n      \"type\": \"stdio\",\n      \"command\": \"/absolute/path/decouple-anything\",\n      \"args\": [\"mcp\"],\n      \"env\": {}\n    }\n  }\n}";
@@ -14,7 +15,7 @@ const mcpSnippet = "// Claude Code / Desktop — .mcp.json\n{\n  \"mcpServers\":
     <div class="relative mx-auto max-w-7xl px-5 sm:px-8 grid lg:grid-cols-12 gap-14 items-center">
       <div class="lg:col-span-5 min-w-0">
         <p class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] sm:text-xs text-fog max-w-full">
-          <span class="h-1.5 w-1.5 rounded-full bg-app shrink-0"></span><span class="truncate min-w-0">Built in Rust · v0.1.1 · CLI + stdio MCP · No license specified</span>
+          <span class="h-1.5 w-1.5 rounded-full bg-app shrink-0"></span><span class="truncate min-w-0">Built in Rust{releaseTag ? ` · ${releaseTag}` : ''} · CLI + stdio MCP · No license specified</span>
         </p>
         <h1 class="mt-6 text-[2.55rem] sm:text-6xl xl:text-7xl font-semibold tracking-tight leading-[1.05] sm:leading-[1.02]">
           Monoliths in.<br />
@@ -22,7 +23,7 @@ const mcpSnippet = "// Claude Code / Desktop — .mcp.json\n{\n  \"mcpServers\":
         </h1>
         <p class="mt-6 text-lg text-fog leading-relaxed max-w-xl">decouple-anything is a native Rust CLI and stdio MCP server that decomposes monoliths into bounded contexts — a coupling graph first, then a staged plan, with behavior parity and performance proofs, fail-closed refactor gates, and byte-exact undo.</p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <a href="https://github.com/JuggyBob/decouple-anything/releases/latest" target="_blank" rel="noopener" class="btn-primary rounded-full px-6 py-3 font-semibold"><span>Download v0.1.1</span></a>
+          <a href={releaseUrl} target="_blank" rel="noopener" class="btn-primary rounded-full px-6 py-3 font-semibold"><span>{releaseTag ? `Download ${releaseTag}` : 'Download'}</span></a>
           <a href="#features" class="btn-ghost rounded-full border border-white/15 px-6 py-3 font-medium"><span>Explore the pipeline</span></a>
         </div>
         <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-lg">
@@ -148,16 +149,17 @@ const mcpSnippet = "// Claude Code / Desktop — .mcp.json\n{\n  \"mcpServers\":
     <div class="glass rounded-3xl p-5 sm:p-12 relative overflow-hidden" data-reveal>
       <div class="absolute -top-24 right-0 h-64 w-64 rounded-full bg-app/15 blur-[100px] pointer-events-none"></div>
       <p class="font-mono text-xs tracking-[0.25em] uppercase text-app-soft">Install</p>
-      <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight">Get Decouple Anything v0.1.1</h2>
+      <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight">Get Decouple Anything{releaseTag ? ` ${releaseTag}` : ''}</h2>
       <p class="mt-3 text-fog max-w-xl">Prebuilt binaries with checksums, or one cargo command. Built in Rust — CLI and stdio MCP in every build.</p>
       <div class="relative mt-8 grid gap-4 md:grid-cols-3 items-stretch">
         <div class="glass pop-card rounded-xl p-5 flex flex-col min-w-0">
           <p class="font-mono text-[11px] uppercase tracking-widest text-fog">Prebuilt binaries</p>
           <p class="mt-2 text-sm text-fog leading-relaxed flex-1">macOS Intel + Apple Silicon, Windows x64 and Linux x64 tarballs. Every release ships a SHA256SUMS file — verify with sha256sum -c before unpacking.</p>
-          <div class="mt-4 flex flex-col gap-2">          <a href="https://github.com/JuggyBob/decouple-anything/releases/latest/download/decouple-anything-v0.1.1-aarch64-apple-darwin.tar.gz" target="_blank" rel="noopener" class="btn-ghost inline-flex rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-cream/90"><span>macOS · Apple Silicon</span></a>
-          <a href="https://github.com/JuggyBob/decouple-anything/releases/latest/download/decouple-anything-v0.1.1-x86_64-apple-darwin.tar.gz" target="_blank" rel="noopener" class="btn-ghost inline-flex rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-cream/90"><span>macOS · Intel</span></a>
-          <a href="https://github.com/JuggyBob/decouple-anything/releases/latest/download/decouple-anything-v0.1.1-x86_64-pc-windows-msvc.tar.gz" target="_blank" rel="noopener" class="btn-ghost inline-flex rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-cream/90"><span>Windows · x64</span></a>
-          <a href="https://github.com/JuggyBob/decouple-anything/releases/latest/download/decouple-anything-v0.1.1-x86_64-unknown-linux-gnu.tar.gz" target="_blank" rel="noopener" class="btn-ghost inline-flex rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-cream/90"><span>Linux · x64</span></a>
+          <div class="mt-4 flex flex-col gap-2">          <a href={assetFor('aarch64-apple-darwin.tar.gz')} target="_blank" rel="noopener" class="btn-ghost inline-flex rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-cream/90"><span>macOS · Apple Silicon</span></a>
+          <a href={assetFor('x86_64-apple-darwin.tar.gz')} target="_blank" rel="noopener" class="btn-ghost inline-flex rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-cream/90"><span>macOS · Intel</span></a>
+          <a href={assetFor('x86_64-pc-windows-msvc.tar.gz')} target="_blank" rel="noopener" class="btn-ghost inline-flex rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-cream/90"><span>Windows · x64</span></a>
+          <a href={assetFor('x86_64-unknown-linux-gnu.tar.gz')} target="_blank" rel="noopener" class="btn-ghost inline-flex rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-cream/90"><span>Linux · x64</span></a>
+          <a href={assetUrl('SHA256SUMS')} target="_blank" rel="noopener" class="btn-ghost inline-flex rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-cream/90"><span>SHA256SUMS</span></a>
           </div>
         </div>
         <div class="glass pop-card rounded-xl p-5 flex flex-col min-w-0">

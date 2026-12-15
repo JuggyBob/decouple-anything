@@ -1,4 +1,5 @@
 ---
+import { releaseTag, releaseUrl } from '../data/release';
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 ---
 <footer class="relative border-t border-white/5 mt-24 overflow-hidden">
@@ -13,7 +14,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
         <div class="mt-4 flex flex-wrap gap-2" aria-hidden="true">
           <span class="text-[11px] font-mono px-2.5 py-1 rounded-full border border-app/35 text-app-soft">Built in Rust</span>
           <span class="text-[11px] font-mono px-2.5 py-1 rounded-full border border-white/10 text-fog">CLI + MCP</span>
-          <span class="text-[11px] font-mono px-2.5 py-1 rounded-full border border-white/10 text-fog">v0.1.1</span>
+          {releaseTag && <span class="text-[11px] font-mono px-2.5 py-1 rounded-full border border-white/10 text-fog">{releaseTag}</span>}
           <span class="text-[11px] font-mono px-2.5 py-1 rounded-full border border-white/10 text-fog">No license specified</span>
         </div>
         <div class="mt-5 flex gap-2.5">
@@ -27,7 +28,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
         <ul class="mt-4 space-y-2.5 text-fog">
           <li><a class="hover:text-app-soft transition" href="https://github.com/JuggyBob/decouple-anything" target="_blank" rel="noopener">GitHub</a></li>
           <li><a class="hover:text-app-soft transition" href="https://github.com/JuggyBob/decouple-anything/issues" target="_blank" rel="noopener">Issues</a></li>
-          <li><a class="hover:text-app-soft transition" href="https://github.com/JuggyBob/decouple-anything/releases/tag/v0.1.1" target="_blank" rel="noopener">Releases</a></li>
+          <li><a class="hover:text-app-soft transition" href={releaseUrl} target="_blank" rel="noopener">Releases</a></li>
           <li><a class="hover:text-app-soft transition" href="https://crates.io/crates/decouple-anything" target="_blank" rel="noopener">crates.io</a></li>
           <li><a class="hover:text-app-soft transition" href="https://github.com/JuggyBob/decouple-anything/blob/main/docs/cli.md" target="_blank" rel="noopener">CLI docs</a></li>
         </ul>
@@ -44,7 +45,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
       <nav aria-label="Install">
         <p class="font-mono text-[11px] tracking-[0.22em] uppercase text-app-soft">Install</p>
         <ul class="mt-4 space-y-2.5 text-fog">
-          <li><a class="hover:text-app-soft transition" href="https://github.com/JuggyBob/decouple-anything/releases/latest" target="_blank" rel="noopener">Latest release (v0.1.1)</a></li>
+          <li><a class="hover:text-app-soft transition" href={releaseUrl} target="_blank" rel="noopener">Latest release{releaseTag ? ` (${releaseTag})` : ''}</a></li>
           <li><code class="font-mono text-xs text-cream/80 break-all">cargo install decouple-anything --locked</code></li>
           <li>License: <span class="text-cream/80">No license specified</span></li>
         </ul>
