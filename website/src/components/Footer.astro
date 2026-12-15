@@ -1,40 +1,59 @@
 ---
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 ---
-<footer class="border-t border-white/5 mt-24">
-  <div class="mx-auto max-w-7xl px-5 sm:px-8 py-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 text-sm">
-    <div class="min-w-0">
-      <p class="font-mono text-xs tracking-widest text-fog uppercase mb-3">Decouple Anything</p>
-      <p class="text-fog leading-relaxed">Proof-carrying monolith decomposition. Built in Rust — CLI and stdio MCP.</p>
-      <p class="mt-3 font-mono text-xs text-app-soft">Built in Rust · CLI + stdio MCP</p>
+<footer class="relative border-t border-white/5 mt-24 overflow-hidden">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 pt-14 pb-8">
+    <div class="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr] text-sm">
+      <div class="min-w-0">
+        <a href={base} class="flex items-center gap-3 w-fit">
+          <svg width="40" height="40" viewBox="0 0 32 32" fill="none" stroke="#2d81ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="7" r="3.5" /><circle cx="7" cy="23" r="3.5" /><circle cx="25" cy="23" r="3.5" /><path d="M13.8 9.8 9 20M18.2 9.8 23 20M10.5 23h11" /></svg>
+          <span class="font-bold text-xl tracking-tight">Decouple <span class="text-app-soft">Anything</span></span>
+        </a>
+        <p class="mt-4 text-fog leading-relaxed max-w-xs">Proof-carrying monolith decomposition. Built in Rust — CLI and stdio MCP.</p>
+        <div class="mt-4 flex flex-wrap gap-2" aria-hidden="true">
+          <span class="text-[11px] font-mono px-2.5 py-1 rounded-full border border-app/35 text-app-soft">Built in Rust</span>
+          <span class="text-[11px] font-mono px-2.5 py-1 rounded-full border border-white/10 text-fog">CLI + MCP</span>
+          <span class="text-[11px] font-mono px-2.5 py-1 rounded-full border border-white/10 text-fog">v0.1.1</span>
+          <span class="text-[11px] font-mono px-2.5 py-1 rounded-full border border-white/10 text-fog">No license specified</span>
+        </div>
+        <div class="mt-5 flex gap-2.5">
+          <a class="w-10 h-10 rounded-xl border border-white/10 grid place-items-center text-fog hover:text-app-soft hover:border-app/40 transition" href="https://github.com/JuggyBob/decouple-anything" target="_blank" rel="noopener" aria-label="GitHub repository"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.94 0-.87.31-1.58.82-2.14-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.14 0 3.06-1.86 3.74-3.64 3.94.29.25.54.73.54 1.48v2.19c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z" /></svg></a>
+          <a class="w-10 h-10 rounded-xl border border-white/10 grid place-items-center text-fog hover:text-app-soft hover:border-app/40 transition" href="https://github.com/JuggyBob/decouple-anything/releases/latest" target="_blank" rel="noopener" aria-label="Latest release"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16" /></svg></a>
+          <a class="w-10 h-10 rounded-xl border border-white/10 grid place-items-center text-fog hover:text-app-soft hover:border-app/40 transition" href="https://github.com/JuggyBob/decouple-anything/blob/main/docs/cli.md" target="_blank" rel="noopener" aria-label="CLI documentation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15zM4 19.5A2.5 2.5 0 0 1 6.5 22H20v-5" /></svg></a>
+        </div>
+      </div>
+      <nav aria-label="Project">
+        <p class="font-mono text-[11px] tracking-[0.22em] uppercase text-app-soft">Project</p>
+        <ul class="mt-4 space-y-2.5 text-fog">
+          <li><a class="hover:text-app-soft transition" href="https://github.com/JuggyBob/decouple-anything" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a class="hover:text-app-soft transition" href="https://github.com/JuggyBob/decouple-anything/issues" target="_blank" rel="noopener">Issues</a></li>
+          <li><a class="hover:text-app-soft transition" href="https://github.com/JuggyBob/decouple-anything/releases/tag/v0.1.1" target="_blank" rel="noopener">Releases</a></li>
+          <li><a class="hover:text-app-soft transition" href="https://crates.io/crates/decouple-anything" target="_blank" rel="noopener">crates.io</a></li>
+          <li><a class="hover:text-app-soft transition" href="https://github.com/JuggyBob/decouple-anything/blob/main/docs/cli.md" target="_blank" rel="noopener">CLI docs</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Explore">
+        <p class="font-mono text-[11px] tracking-[0.22em] uppercase text-app-soft">Explore</p>
+        <ul class="mt-4 space-y-2.5 text-fog">
+          <li><a class="hover:text-app-soft transition" href="#features">Features</a></li>
+          <li><a class="hover:text-app-soft transition" href="#pipeline">Pipeline</a></li>
+          <li><a class="hover:text-app-soft transition" href="#demo">Demo</a></li>
+          <li><a class="hover:text-app-soft transition" href="#install">Install</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Install">
+        <p class="font-mono text-[11px] tracking-[0.22em] uppercase text-app-soft">Install</p>
+        <ul class="mt-4 space-y-2.5 text-fog">
+          <li><a class="hover:text-app-soft transition" href="https://github.com/JuggyBob/decouple-anything/releases/latest" target="_blank" rel="noopener">Latest release (v0.1.1)</a></li>
+          <li><code class="font-mono text-xs text-cream/80 break-all">cargo install decouple-anything --locked</code></li>
+          <li>License: <span class="text-cream/80">No license specified</span></li>
+        </ul>
+      </nav>
     </div>
-    <div>
-      <p class="font-mono text-xs tracking-widest text-fog uppercase mb-3">Project</p>
-      <ul class="space-y-2 text-fog">
-        <li><a class="hover:text-cream transition-colors" href="https://github.com/JuggyBob/decouple-anything" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a class="hover:text-cream transition-colors" href="https://github.com/JuggyBob/decouple-anything/issues" target="_blank" rel="noopener">Issues</a></li>
-        <li><a class="hover:text-cream transition-colors" href="https://github.com/JuggyBob/decouple-anything/releases/tag/v0.1.1" target="_blank" rel="noopener">Releases</a></li>
-        <li><a class="hover:text-cream transition-colors" href="https://crates.io/crates/decouple-anything" target="_blank" rel="noopener">crates.io</a></li>
-        <li><a class="hover:text-cream transition-colors" href="https://github.com/JuggyBob/decouple-anything/blob/main/docs/cli.md" target="_blank" rel="noopener">CLI docs</a></li>
-      </ul>
-    </div>
-    <div>
-      <p class="font-mono text-xs tracking-widest text-fog uppercase mb-3">Explore</p>
-      <ul class="space-y-2 text-fog">
-        <li><a class="hover:text-cream transition-colors" href="#features">Features</a></li>
-        <li><a class="hover:text-cream transition-colors" href="#pipeline">Pipeline</a></li>
-        <li><a class="hover:text-cream transition-colors" href="#demo">Demo</a></li>
-        <li><a class="hover:text-cream transition-colors" href="#install">Install</a></li>
-      </ul>
-    </div>
-    <div class="min-w-0">
-      <p class="font-mono text-xs tracking-widest text-fog uppercase mb-3">Install</p>
-      <ul class="space-y-2 text-fog">
-        <li><a class="hover:text-cream transition-colors" href="https://github.com/JuggyBob/decouple-anything/releases/latest" target="_blank" rel="noopener">Latest release (v0.1.1)</a></li>
-        <li><code class="font-mono text-xs text-cream/80 break-all">cargo install decouple-anything --locked</code></li>
-        <li>License: <span class="text-cream/80">No license specified</span></li>
-      </ul>
+    <div aria-hidden="true" class="pointer-events-none select-none text-center font-bold tracking-tight leading-[0.95] text-[9.5vw] pt-10 pb-[1.5vw] bg-gradient-to-b from-app/15 to-app/5 bg-clip-text text-transparent">Decouple Anything</div>
+    <div class="border-t border-white/5 pt-6 flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between text-xs text-fog/70">
+      <span>© {new Date().getFullYear()} JuggyBob · Decouple Anything</span>
+      <span class="font-mono">Forged in Rust · Proof-carrying decomposition</span>
     </div>
   </div>
-  <div class="border-t border-white/5 py-5 px-5 text-center font-mono text-xs text-fog/60">© JuggyBob · Decouple Anything v0.1.1 — forged in Rust.</div>
 </footer>
