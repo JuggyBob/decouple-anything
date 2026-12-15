@@ -1,4 +1,5 @@
 ---
+import { releaseTag, releaseUrl } from '../data/release';
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const links = [
   { href: '#features', label: 'Features' },
@@ -20,7 +21,7 @@ const links = [
       ))}
     </div>
     <div class="flex items-center gap-2.5 shrink-0">
-      <a href="https://github.com/JuggyBob/decouple-anything/releases/latest" target="_blank" rel="noopener" class="btn-primary hidden sm:inline-flex rounded-full px-4 py-2 text-sm font-semibold"><span>Download v0.1.1</span></a>
+      <a href={releaseUrl} target="_blank" rel="noopener" class="btn-primary hidden sm:inline-flex rounded-full px-4 py-2 text-sm font-semibold"><span>{releaseTag ? `Download ${releaseTag}` : 'Download'}</span></a>
       <button type="button" class="burger md:hidden" data-burger aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu">
         <span class="burger-line"></span><span class="burger-line"></span><span class="burger-line"></span>
       </button>
@@ -32,7 +33,7 @@ const links = [
         {links.map(l => (
           <a href={l.href} class="rounded-lg px-3 py-2.5 hover:text-cream hover:bg-white/5 transition-colors" {...(l.external ? { target: '_blank', rel: 'noopener' } : {})}>{l.label}</a>
         ))}
-        <a href="https://github.com/JuggyBob/decouple-anything/releases/latest" target="_blank" rel="noopener" class="btn-primary mt-2 inline-flex justify-center rounded-full px-4 py-2.5 text-sm font-semibold"><span>Download v0.1.1</span></a>
+        <a href={releaseUrl} target="_blank" rel="noopener" class="btn-primary mt-2 inline-flex justify-center rounded-full px-4 py-2.5 text-sm font-semibold"><span>{releaseTag ? `Download ${releaseTag}` : 'Download'}</span></a>
       </div>
     </div>
   </div>
