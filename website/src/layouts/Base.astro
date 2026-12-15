@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import { releaseTag, releaseVersion } from '../data/release';
+const REPO = 'JuggyBob/decouple-anything';
 interface Props { title: string; description?: string; }
 const { title, description = 'Decouple Anything — a native Rust CLI and stdio MCP server that decomposes monoliths into bounded contexts with parity and performance proofs.' } = Astro.props;
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
@@ -71,6 +73,23 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
           });
         }
       })();
+    </script>
+    <script is:inline define:vars={{ REPO, BUILD_TAG: releaseTag, BUILD_VERSION: releaseVersion }}>
+      (async () => { try {
+        const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } });
+        if (!res.ok) return; const rel = await res.json(); const tag = rel.tag_name; if (!tag) return;
+        const ver = tag.replace(/^v/, '');
+        const swap = (el) => { if (!el) return; const t = el.textContent; if (BUILD_TAG && t.includes(BUILD_TAG)) el.textContent = t.split(BUILD_TAG).join(tag); else if (BUILD_VERSION && t.includes(BUILD_VERSION)) el.textContent = t.split(BUILD_VERSION).join(ver); };
+        document.querySelectorAll('a[href]').forEach((a) => {
+          const h = a.getAttribute('href') || '';
+          if (h.includes('/releases/download/') || h.includes('/releases/latest/download/')) { const f = h.split('/').pop(); const want = f.split(BUILD_VERSION || '__').join(ver); const m = (rel.assets || []).find((x) => x.name === want) || (rel.assets || []).find((x) => x.name === f); a.setAttribute('href', m ? m.browser_download_url : h.replace(BUILD_TAG, tag).split(BUILD_VERSION || '__').join(ver)); }
+          else if (h.includes('/releases/tag/') && BUILD_TAG) a.setAttribute('href', h.split(BUILD_TAG).join(tag));
+          else if (h.includes('docs.rs/') && BUILD_VERSION) a.setAttribute('href', h.split(BUILD_VERSION).join(ver));
+          swap(a);
+        });
+        document.querySelectorAll('button, [class*="eyebrow"], [class*="pill"], [class*="badge"], [class*="chip"], footer [aria-hidden="true"] span, .truncate').forEach(swap);
+        document.querySelectorAll('h1,h2,h3').forEach((h) => { if (/^Get\b/.test(h.textContent.trim())) swap(h); });
+      } catch (e) {} })();
     </script>
   </body>
 </html>
